@@ -9,7 +9,7 @@
   "upstreams": {
     "mattpocock": {
       "repo": "https://github.com/mattpocock/skills.git",
-      "pin": "b59cab42bf1206e1363eafc37f71b21c3bcaa12f",
+      "pin": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
       "rewrite": "namespace",
       "skills": {
         "code-review": {
@@ -121,10 +121,10 @@
           "path": "skills/productivity/writing-for-agents",
           "status": "verbatim"
         },
-        "chief-of-staff": {
-          "path": "skills/in-progress/chief-of-staff",
+        "ea": {
+          "path": "skills/in-progress/ea",
           "status": "patched",
-          "note": "Experimental upstream and changing fast; re-take on every sync. The patches carry savvy-flow's discipline (JohnnyVizz/claude-kit) into it, in place of vendoring savvy-flow itself.",
+          "note": "Experimental upstream and changing fast; re-take on every sync. The patches carry savvy-flow's discipline (JohnnyVizz/claude-kit) into it, in place of vendoring savvy-flow itself. Named chief-of-staff until upstream renamed it 2026-12-15.",
           "patches": [
             {
               "purpose": "Pick each subagent model and effort per task from a five-level ladder (light, medium, careful, heavy, fable): the cheapest that gets it right first time, one level up on a return.",
@@ -161,6 +161,10 @@
             }
           ]
         },
+        "chief-of-staff": {
+          "status": "skipped",
+          "note": "Renamed ea upstream 2026-12-15; followed here."
+        },
         "claude-handoff": {
           "path": "skills/in-progress/claude-handoff",
           "status": "verbatim"
@@ -174,9 +178,8 @@
           "status": "verbatim"
         },
         "setup-pre-commit": {
-          "path": "skills/misc/setup-pre-commit",
-          "status": "verbatim",
-          "note": "Frozen upstream."
+          "status": "skipped",
+          "note": "Removed upstream 2026-12-14: its last step staged and committed every changed file, sweeping in unrelated work. Dropped here too."
         },
         "implement": {
           "path": "skills/engineering/implement",
@@ -208,7 +211,7 @@
         "handoff": {
           "path": "skills/productivity/handoff",
           "status": "forked",
-          "note": "Rewritten as the live-brief system (docs/handoff/, one live brief, published is frozen). Shares nothing with upstream's temp-dir handoff."
+          "note": "Rewritten as the live-brief system (docs/handoff/, one live brief, published is frozen). Shares nothing with upstream's temp-dir handoff. 2026-12 sync added his written-at line to the template."
         },
         "git-guardrails-claude-code": {
           "path": "skills/misc/git-guardrails-claude-code",
@@ -251,9 +254,14 @@
           "path": "skills/in-progress/software-factory",
           "status": "verbatim",
           "note": "User-approved experimental adoption from software-factory-skill, including all five supporting documents; remains user-invoked."
+        },
+        "perfect-docs": {
+          "path": "skills/in-progress/perfect-docs",
+          "status": "skipped",
+          "note": "For library documentation sites, which nothing here maintains. Experimental upstream."
         }
       },
-      "note": "Pinned software-factory-skill on 2026-10-22. Includes main at 5beb35b040e3de97e54fa9e386d7e42d15c295c2 (chief-of-staff wiki update), plus the experimental software-factory skill. Other recorded entries are unchanged from 49dd158.",
+      "note": "Pinned main on 2026-12-24.",
       "license": {
         "spdx": "MIT",
         "path": "LICENSE",
@@ -263,7 +271,7 @@
     },
     "emilkowalski": {
       "repo": "https://github.com/emilkowalski/skills.git",
-      "pin": "78761e1b57f97dce65b983d640c70a68f39e8163",
+      "pin": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "skills": {
         "animate": {
           "path": "skills/animate",
@@ -298,7 +306,7 @@
           "status": "patched",
           "patches": [
             {
-              "purpose": "Make it model-invocable, so animate's 'stop and invoke pick-ui-library' resolves: drop disable-model-invocation and replace the description's 'only runs when explicitly invoked' with real trigger conditions.",
+              "purpose": "Make it model-invocable, so an agent about to hand-roll a component or add a frontend dependency reaches it unprompted (animate reads the file by path, so it no longer depends on this): drop disable-model-invocation and give the description trigger conditions.",
               "checks": [
                 {
                   "absent": "disable-model-invocation"
@@ -318,6 +326,71 @@
         "ask-sonner": {
           "path": "skills/ask-sonner",
           "status": "skipped"
+        },
+        "animation-performance": {
+          "path": "skills/animation-performance",
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: dropped frames, which no shipped skill diagnosed."
+        },
+        "choreograph": {
+          "path": "skills/choreograph",
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: several elements moving on one event."
+        },
+        "gestures": {
+          "path": "skills/gestures",
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: drag, swipe and sheet interactions in depth."
+        },
+        "interrupt-ui": {
+          "path": "skills/interrupt-ui",
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: testing that running animations can be interrupted."
+        },
+        "remove-animations": {
+          "path": "skills/remove-animations",
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: the subtracting counterpart to find-animation-opportunities."
+        },
+        "animate-expo": {
+          "path": "skills/animate-expo",
+          "status": "skipped",
+          "note": "React Native and Expo only."
+        },
+        "ask-emil": {
+          "path": "skills/ask-emil",
+          "status": "skipped",
+          "note": "A router over Emil's set; ask-matt routes this plugin's whole roster."
+        },
+        "break-ui": {
+          "path": "skills/break-ui",
+          "status": "skipped",
+          "note": "Not taken in the 2026-12 sync; outside the motion set."
+        },
+        "fix-layout-shift": {
+          "path": "skills/fix-layout-shift",
+          "status": "skipped",
+          "note": "Not taken in the 2026-12 sync; outside the motion set."
+        },
+        "learn-taste": {
+          "path": "skills/learn-taste",
+          "status": "skipped",
+          "note": "Not taken in the 2026-12 sync; retro covers turning corrections into rules."
+        },
+        "mobile-native": {
+          "path": "skills/mobile-native",
+          "status": "skipped",
+          "note": "Not taken in the 2026-12 sync; outside the motion set."
+        },
+        "ui-research": {
+          "path": "skills/ui-research",
+          "status": "skipped",
+          "note": "Not taken in the 2026-12 sync; outside the motion set."
+        },
+        "write-swift": {
+          "path": "skills/write-swift",
+          "status": "skipped",
+          "note": "Swift only."
         }
       },
       "license": {
@@ -329,17 +402,17 @@
     },
     "superpowers": {
       "repo": "https://github.com/obra/superpowers.git",
-      "pin": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "pin": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "skills": {
         "using-git-worktrees": {
           "path": "skills/using-git-worktrees",
           "status": "forked",
-          "note": "Rewritten from v6.3.0 without the prohibition tables writing-for-agents warns against."
+          "note": "Rewritten from v6.3.0 without the prohibition tables writing-for-agents warns against. 2026-12 sync merged v7.1.0's base-commit check, trailing-slash ignore check and poetry detection."
         },
         "finishing-a-development-branch": {
           "path": "skills/finishing-a-development-branch",
           "status": "forked",
-          "note": "Rewritten from v6.3.0, like using-git-worktrees."
+          "note": "Rewritten from v6.3.0, like using-git-worktrees. 2026-12 sync merged v7.1.0's never-committed-files rule, widened to every ignored file in place of its check for superpowers' own .superpowers/ folders."
         },
         "verification-before-completion": {
           "path": "skills/verification-before-completion",
@@ -393,6 +466,11 @@
         "writing-skills": {
           "path": "skills/writing-skills",
           "status": "skipped"
+        },
+        "diagnosing-superpowers": {
+          "path": "skills/diagnosing-superpowers",
+          "status": "skipped",
+          "note": "Diagnoses superpowers itself, which is not installed."
         }
       },
       "license": {
@@ -483,7 +561,7 @@
         "savvy-flow": {
           "path": "plugins/savvy-flow",
           "status": "skipped",
-          "note": "Not vendored. Its review gate and per-task model/effort live on as patches to chief-of-staff; implement-spec covers ticket orchestration."
+          "note": "Not vendored. Its review gate and per-task model/effort live on as patches to ea; implement-spec covers ticket orchestration."
         },
         "session-band": {
           "path": "plugins/session-band",

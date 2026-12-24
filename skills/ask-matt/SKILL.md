@@ -15,7 +15,7 @@ This routes over **every skill installed in this session** — the engineering s
 Answer from what is actually installed right now, never from memory of what this repo used to hold. Read both sources — each holds skills the other omits:
 
 - **Your Skill tool listing** — every model-invocable skill, with full descriptions. Covers plugin skills, environment skills, and anything the harness supplies. It is the *only* source for skills that arrive from outside this machine's plugin directory, such as claude.ai-managed plugins.
-- **The SessionStart briefings** — one block per plugin that ships a briefing, each covering only its own plugin: the block headed *Skills in the my-claude-skills plugin* from this one, *Roblox skills* from `my-roblox-skills`. They are **the only place skills with `disable-model-invocation: true` appear at all**: this plugin's briefing lists its hidden skills in a user-invoked section, and the Roblox briefing names its one, `/my-roblox-skills:ask-roblox`. Without this plugin's briefing, more than a third of the map below is invisible to you.
+- **The SessionStart briefings** — one block per plugin that ships a briefing, each covering only its own plugin: the block headed *Skills in the my-claude-skills plugin* from this one, *Roblox skills* from `my-roblox-skills`. They are **the only place skills with `disable-model-invocation: true` appear at all**: this plugin's briefing lists its hidden skills in a user-invoked section, and the Roblox briefing names its own. Without this plugin's briefing, more than a third of the map below is invisible to you.
 
 If this plugin's briefing is missing from context, say so rather than guessing — the roster is incomplete without it, and `claude plugin details <name>` will list a plugin's components on demand as a fallback.
 
@@ -50,18 +50,18 @@ Before stating what a skill does or recommending that one of its steps be skippe
 
 # The map
 
-Most paths run along one **main flow**, with two **on-ramps** merging onto it. Everything else is standalone, or a vocabulary layer running underneath.
+Most paths run along one **main flow**, with three **on-ramps** merging onto it. Everything else is standalone, or a vocabulary layer running underneath.
 
 ## The main flow: idea → ship
 
-1. **`/my-claude-skills:grill-with-docs`** — sharpen the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. Outside a working directory use `/my-claude-skills:grill-me`. Both run the same `grilling` primitive; `grill-with-docs` leaves the paper trail, so it wins wherever a repo exists to leave it in.
+1. **`/my-claude-skills:grill-with-docs`** — sharpen the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. Outside a working directory use `/my-claude-skills:grill-me`. Both run the same `grilling` primitive; `/my-claude-skills:grill-with-docs` leaves the paper trail, so it wins wherever a repo exists to leave it in.
 2. **Branch — can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/my-claude-skills:handoff`** in both directions:
    - **`/my-claude-skills:handoff`** out, then open a fresh session against that file,
    - **`/my-claude-skills:prototype`** to answer the question with throwaway code,
    - **`/my-claude-skills:handoff`** back what you learned, and reference it from the original idea thread.
 3. **Branch — is this a multi-session build?**
    - **Yes** → **`/my-claude-skills:to-spec`** (turn the thread into a spec), then **`/my-claude-skills:to-tickets`** to split it into tracer-bullet tickets, each declaring its **blocking edges**. Then work the tickets one of two ways:
-     - **`/my-claude-skills:implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
+     - **`/my-claude-skills:implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each run needs only its ticket and the spec, so the last one's context is disposable.
      - **`/my-claude-skills:implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer subagents across the ready **frontier** in parallel, each in its own worktree, and lands everything on one **integration branch**. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
    - **No** → **`/my-claude-skills:implement`** right here, in the same context window.
 
@@ -75,7 +75,7 @@ Most paths run along one **main flow**, with two **on-ramps** merging onto it. E
 
 ### Context hygiene
 
-Keep steps 1–3 in **one unbroken context window** — compact or clear only after `/my-claude-skills:to-tickets` — so the grilling, spec, and tickets all build on the same thinking. Each `/my-claude-skills:implement` then starts fresh from the ticket. Run `/my-claude-skills:retro` in the session it looks back on, before you clear; after clearing, point it at that session's log instead.
+Keep steps 1–3 in **one unbroken context window** — compact or clear only after `/my-claude-skills:to-tickets` — so the grilling, spec, and tickets all build on the same thinking. Each `/my-claude-skills:implement` then starts fresh from the ticket and its spec. Run `/my-claude-skills:retro` in the session it looks back on, before you clear; after clearing, point it at that session's log instead.
 
 The limit is the **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**: the window (~150k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before `/my-claude-skills:to-tickets`, `/compact` at the nearest phase boundary and carry on.
 
@@ -93,25 +93,26 @@ A starting situation that generates work, then merges onto the main flow.
 
 ## A long-running goal
 
-- **`/my-claude-skills:chief-of-staff`** — pursue one goal that outlives any single spec, in one long session. All work runs in background subagents so the session stays in dialogue with you; it hands them context pointers (notes, commits) rather than pasted context, and it works two tracks at once: the task in front of it, and the environment, so the next task goes better. Where `/my-claude-skills:implement-spec` builds one spec's tickets and stops, chief-of-staff keeps the goal. Patched here with savvy-flow's discipline: it picks each subagent's model and effort per task and reads every diff before accepting the work. Experimental upstream, so expect it to change between syncs.
+- **`/my-claude-skills:ea`** — your executive assistant, for work that outlives any single spec: hand it anything, and one long session stays in dialogue with you while background subagents do the work. It briefs them with context pointers (notes, commits) rather than pasted context, and keeps what it learns in a **wiki** the next session can read. A large chunk of work it takes through `/my-claude-skills:to-spec`, `/my-claude-skills:to-tickets` and `/my-claude-skills:implement-spec` itself, and it runs `/my-claude-skills:retro` on a sample of its subagents' sessions. Where `/my-claude-skills:implement-spec` builds one spec's tickets and stops, ea keeps going. Patched here with savvy-flow's discipline: it picks each subagent's model and effort per task and reads every diff before accepting the work. It was called `chief-of-staff` until upstream renamed it. Experimental upstream, so expect it to change between syncs.
 
 With the `savvy-progress` plugin loaded, every subagent either of them runs shows in its agents panel (model, context, cost, time), and the Subagents band above the prompt reopens the panel after you close it (`/agents-info` toggles it too). Both skills also report plans and steps to the mod's tools when those are present; the desktop app does not expose them, so there that part is skipped.
 
 ## Codebase health
 
 - **`/my-claude-skills:improve-codebase-architecture`** — run in a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ for the main flow at `/my-claude-skills:grill-with-docs`. It's the survey that finds candidates; `codebase-design` is the bench you design the chosen one on.
-- **`setup-pre-commit`** and **`/my-claude-skills:setup-ts-deep-modules`** — environment, not features: the first wires Husky, lint-staged, typechecking and tests into a JS/TS repo's commits; the second makes dependency-cruiser enforce deep modules in a TypeScript repo, so each package's internals are reachable only through its entry points. Both are the deterministic checks `/my-claude-skills:retro` and `/my-claude-skills:chief-of-staff` keep asking for.
+- **`/my-claude-skills:setup-ts-deep-modules`** — environment, not a feature: it makes dependency-cruiser enforce deep modules in a TypeScript repo, so each package's internals are reachable only through its entry points. It is the kind of deterministic check `/my-claude-skills:retro` and `/my-claude-skills:ea` keep asking for.
 
 ## Interface craft
 
-Eight vendored skills covering animation and interface design. Their descriptions route between them unusually well, so match on those — what follows is only what the descriptions leave out.
+Thirteen vendored skills covering animation and interface design. Their descriptions route between them unusually well, so match on those — what follows is only what the descriptions leave out.
 
 - **Four do the work, split by verb.** **`animate`** writes new motion; **`/my-claude-skills:review-animations`** judges motion in a diff; **`improve-animations`** audits a whole repo and emits plans; **`find-animation-opportunities`** finds what is *missing*, and is required to report what it deliberately rejected — that rejection list is the reason to reach for it over a general "make this nicer". When two seem to fit, the verb decides.
+- **Five more each own one narrower problem.** **`choreograph`** is several elements moving on one event: order, overlap, what stays still. **`gestures`** is anything the finger drags, swipes or flings. **`interrupt-ui`** clicks through a running app to find motion that jumps or blocks when interrupted. **`animation-performance`** is dropped frames, never taste. **`remove-animations`** is the counterpart to `find-animation-opportunities`: it deletes motion that can't defend itself, and never retunes what stays. A complaint picks between the last two: "janky" is performance, "feels slow" with smooth frames is too much motion.
 - **They chain onto the main flow at the same joints the engineering skills do.** `find-animation-opportunities` → `improve-animations plan <suggestion>` turns one row into a self-contained plan; `improve-animations` writes plans into `plans/` for **`/my-claude-skills:implement`** to execute. `animate` then `/my-claude-skills:review-animations` is the write-then-check pair, the same shape as `/my-claude-skills:implement` closing with `/my-claude-skills:code-review`.
-- **`emil-design-eng`** is the superset the other four were carved out of, and its description carries no trigger — so it fires as a catch-all or not at all. Prefer whichever of the four matches the verb; reach for it only when the question is philosophy rather than a task.
+- **`emil-design-eng`** is the superset the others were carved out of, and triggers only when no narrower skill fits. Prefer whichever one matches the verb; reach for it for general component polish or when the question is philosophy rather than a task.
 - **`apple-design`** and **`animation-vocabulary`** are references, not flows. The first for gesture physics, springs, momentum, materials, and typography; the second to put a name to an effect ("that iOS pull-and-snap" → *rubber-banding*) before asking anyone to build it. Both sit underneath the four the way `codebase-design` sits under `tdd`.
 - **`pick-ui-library`** is the dependency question, not the motion one — a curated list of trusted picks by task. `animate` hands off to it the moment a request turns out to need a *component* (a toast, a drawer, a command menu) rather than an animation, so it fires mid-flow rather than being asked for. Reach for it directly before adding any frontend dependency.
-- **Where they contradict each other, say so instead of picking silently.** `apple-design` defaults springs to no bounce and reserves bounce for gestures that carried momentum; the other four give `bounce: 0.2` as the default. See the README's *Vendored skills* section for the rest.
+- **Where they contradict each other, say so instead of picking silently.** `apple-design` defaults springs to no bounce and reserves bounce for gestures that carried momentum; the four above list `bounce: 0.2` as their spring config while also saying to avoid bounce in most UI, and `gestures` sides with `apple-design`. See the README's *Vendored skills* section for the rest.
 
 ## Vocabulary underneath
 
@@ -127,7 +128,7 @@ A **phase** is a chunk of work inside a session — the grilling, the implementa
 - **Continue** — stay put. Costs nothing, loses nothing.
 - **`/clear`** — empty the window, when nothing here matters to what's next.
 - **`/my-claude-skills:handoff`** — write a portable markdown file. Narrow: a **new harness**, a **new directory**, a **colleague**, or forking a side task **mid-phase**. What it buys is portability. It fills a fixed template and is done only when a fresh agent could take the next action from the file alone.
-- **`/my-claude-skills:claude-handoff`** — the same compaction, but it *launches* rather than saves: the summary becomes a background agent's prompt via `claude --bg`, running immediately in the current directory. Pick it over `handoff` when the next session should start now and unattended; pick `handoff` when a human, another harness, or a later you will pick the work up.
+- **`/my-claude-skills:claude-handoff`** — the same compaction, but it *launches* rather than saves: the summary becomes a background agent's prompt via `claude --bg`, running immediately in the current directory. Pick it over `/my-claude-skills:handoff` when the next session should start now and unattended; pick `/my-claude-skills:handoff` when a human, another harness, or a later you will pick the work up.
 - **Subagent** — send a tightly-scoped task to its own window and get a report back.
 - **`/compact`** — compress this context and seed a fresh session with it. The **default**, at the bottom of the tree rather than the first reach.
 
@@ -137,9 +138,9 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree — the fiv
 
 Off the main flow. Each line carries what its description omits — reach for the roster's description for the rest.
 
-- **`/my-claude-skills:grill-me`** — the same interview as `/my-claude-skills:grill-with-docs` but **stateless**. For when there is no repo under the work. In a working directory, `grill-with-docs` is strictly better.
+- **`/my-claude-skills:grill-me`** — the same interview as `/my-claude-skills:grill-with-docs` but **stateless**. For when there is no repo under the work. In a working directory, `/my-claude-skills:grill-with-docs` is strictly better.
 - **`/my-claude-skills:software-factory`** — experimental vocabulary and design checklist for an agent system driven by tickets, PRs, and schedules. Recommend it alongside a grilling session when designing the factory's services and tasks; it does not build or run the system. User-invoked.
-- **`/my-claude-skills:loop-me`** — grilling aimed specifically at the **specs for workflows you want to build**, inside this workspace. Where `grill-with-docs` sharpens one idea, this one is for repeatedly turning "I want a thing that does X" into a spec you can hand to `/my-claude-skills:to-spec`.
+- **`/my-claude-skills:loop-me`** — grilling aimed specifically at the **specs for workflows you want to build**, inside this workspace. Where `/my-claude-skills:grill-with-docs` sharpens one idea, this one is for repeatedly turning "I want a thing that does X" into a spec you can hand to `/my-claude-skills:to-spec`.
 - **`grilling`** — the interview primitive: rounds, the frontier, facts are the agent's job and decisions are yours. `/my-claude-skills:triage`, `/my-claude-skills:wayfinder` and `/my-claude-skills:improve-codebase-architecture` all run it internally. Reach for it directly to get the interview with no wrapper.
 - **`prototype`** — throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype is kept as a **primary source** on a `prototype/<name>` branch off main, pointed at from the implementation issue.
 - **`research`** — the cited file it leaves is material to take *into* `/my-claude-skills:grill-with-docs`. Research feeds the thinking; it doesn't replace it.

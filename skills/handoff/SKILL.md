@@ -92,6 +92,9 @@ padded to look full is worse than one honestly blank.
 > **Stale once replaced.** The live brief is the single file in `docs/handoff/`.
 > If you are reading this from `docs/handoff/archive/`, a later handoff has
 > replaced it — read that one instead.
+>
+> **Written <YYYY-MM-DD HH:MM>.** Every claim here was true then. Check a branch,
+> PR or issue before acting on what this says about it.
 
 ## Task
 What this work is, in a sentence or two, and what finishing it looks like.

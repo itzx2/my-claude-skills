@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Implement the work described by the user in the spec or tickets.
 
-If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 Where the work wants isolating from the current checkout, call the Skill tool with "my-claude-skills:using-git-worktrees" to set the workspace up before starting.
 
@@ -14,6 +14,8 @@ Call the Skill tool with "my-claude-skills:tdd" where possible, at pre-agreed se
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, call the Skill tool with "my-claude-skills:code-review" to review the work.
+Once done, commit your work to the current branch.
 
-Commit your work to the current branch, then call the Skill tool with "my-claude-skills:finishing-a-development-branch" to settle where that branch goes.
+Then call the Skill tool with "my-claude-skills:code-review" to review all commits made in this session. Commit any fixes on top.
+
+Finally, call the Skill tool with "my-claude-skills:finishing-a-development-branch" to settle where that branch goes.
