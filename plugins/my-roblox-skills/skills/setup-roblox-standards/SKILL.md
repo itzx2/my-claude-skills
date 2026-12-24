@@ -16,10 +16,10 @@ The standards are the repo's, never this skill's. No package, framework or style
 
 | Section | Marker name | Domain skills | Template |
 |---|---|---|---|
-| Architecture | `architecture` | `roblox-architecture`, `roblox-luau-patterns` (cleanup, lifecycle) | [templates/architecture.md](templates/architecture.md) |
+| Architecture | `architecture` | `roblox-architecture`, `roblox-luau` (cleanup, lifecycle) | [templates/architecture.md](templates/architecture.md) |
 | Trust boundary | `trust-boundary` | `roblox-networking`, `roblox-security` | [templates/trust-boundary.md](templates/trust-boundary.md) |
-| Player data | `player-data` | `roblox-data`, `roblox-server-data` (shared, cross-server state) | [templates/player-data.md](templates/player-data.md) |
-| Luau style | `luau-style` | `roblox-luau-core`, `roblox-luau-types` | [templates/luau-style.md](templates/luau-style.md) |
+| Player data | `player-data` | `roblox-data` | [templates/player-data.md](templates/player-data.md) |
+| Luau style | `luau-style` | `roblox-luau` | [templates/luau-style.md](templates/luau-style.md) |
 
 All skills are in the `my-roblox-skills` plugin; load them by their `my-roblox-skills:` invocation. Name them; never copy their text into the standards. The standards hold only what a reviewer can check in a diff: performance, gameplay, design and UI stay out.
 
@@ -63,11 +63,11 @@ Creating or moving any root file needs the user's approval in step 3.
 
 ### 1. Load
 
-Load `my-roblox-skills:roblox-collaboration-mode`. When `my-claude-skills` is installed, also load `my-claude-skills:writing-for-agents`: the standards are a document agents read, and its rules on pointers, positive wording and pruning apply to every line you write.
+When `my-claude-skills` is installed, load `my-claude-skills:writing-for-agents`: the standards are a document agents read, and its rules on pointers, positive wording and pruning apply to every line you write.
 
 Find the repo root (the directory holding `.git`) and record whether `my-claude-skills` is installed: its skills appear in your Skill listing as `my-claude-skills:*`.
 
-*Done when* collaboration mode is loaded, and you know the repo root and whether `my-claude-skills` is present.
+*Done when* you know the repo root and whether `my-claude-skills` is present, and have loaded `writing-for-agents` if it is.
 
 ### 2. Survey
 

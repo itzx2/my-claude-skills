@@ -7,42 +7,38 @@ says what it covers; this file carries what no description can: which domain
 **owns** a question when two touch it, and which domains a common problem needs
 together.
 
-## First
-
-`roblox-collaboration-mode` is loaded first on every Roblox task. It sets
-initiative and which decisions need the user; the domains supply engine
-knowledge.
-
 ## Domains
 
-- **Core:** `roblox-collaboration-mode`, `roblox-luau-core`, `roblox-luau-types`, `roblox-luau-patterns`, `roblox-architecture`, `roblox-networking`, `roblox-security`, `roblox-data`, `roblox-server-data`, `roblox-performance`
-- **Gameplay:** `roblox-building`, `roblox-physics`, `roblox-npc-ai`, `roblox-camera`, `roblox-input`, `roblox-gui`, `roblox-animation-vfx`, `roblox-lighting`, `roblox-audio`, `roblox-localization`
-- **Design:** `roblox-game-design`, `roblox-player-psychology`, `roblox-growth-design`, `roblox-analytics`, `roblox-monetization`
-- **Tools:** `roblox-studio-mcp`, `roblox-tooling`, `roblox-cloud`, `roblox-publish-checklist`
+- **Core:** `roblox-luau`, `roblox-architecture`, `roblox-networking`, `roblox-security`, `roblox-data`, `roblox-performance`
+- **Gameplay:** `roblox-building`, `roblox-physics`, `roblox-npc-ai`, `roblox-camera`, `roblox-input`, `roblox-ui`, `roblox-animation-vfx`, `roblox-audio`, `roblox-text`
+- **Design:** `roblox-growth`, `roblox-analytics`, `roblox-monetization`
+- **Tools:** `roblox-studio-mcp`, `roblox-tooling`, `roblox-cloud`, `roblox-debugging`, `roblox-publish-checklist`
 
 ## Owners
 
-- Architecture owns where code lives; luau-patterns owns the shape of a module once placed.
+- Publish-checklist owns the user's yes before anything irreversible: publishing, restarting live servers, uploading assets, live DataStore writes, products and passes, spending Robux, access settings. Writing the code or preparing the change needs none.
+- Architecture owns where code runs, startup order and teleports; luau owns what happens inside a module: scheduling, connections, cleanup, types.
 - Networking owns the remote's contract; security owns attacking it. Anything the client sends gets both.
-- Data owns durable player saves; server-data owns shared and cross-server state.
-- GUI owns presentation and UI state; input owns actions and device paths.
+- Data owns everything stored or shared between servers: saves, leaderboards, MemoryStore, messaging.
+- UI owns layout, scaling and gamepad focus; input owns actions, binds and device paths; text owns what players read or write, filtering and translation.
 - The camera controller owns the camera; animation-vfx owns feedback effects on screen.
-- Building owns geometry and assets; lighting owns illumination.
-- Game-design owns how the experience works; player-psychology owns how players perceive it.
-- Analytics owns what a measurement means; growth-design owns diagnosing outcomes and running experiments.
-- Monetization owns purchase code, with data and security owning the durable, authorized grant.
+- Building owns geometry, assets, lighting and post effects; physics owns anything in motion.
+- Analytics owns the events a game sends; growth owns reading the dashboard, experiments and LiveOps.
+- Monetization owns purchase code and purchase policy, with data and security owning the durable, authorized grant.
 - Performance owns measurement: it starts from a measured scenario.
+- Debugging owns the hunt for a cause and the test that proves the fix; the domain that owns the broken code owns the fix.
 - Studio-mcp owns live editor and runtime work; tooling owns the repository and build; cloud owns access from outside the game.
 - Roblox engine behavior comes from these domains, including motion: web animation skills supply web APIs.
 
 ## Combinations
 
-- **Saves fail or progress duplicates:** architecture → data → security; add server-data for shared or cross-server state, studio-mcp for live evidence.
-- **Shop UI or purchases break:** gui + input for presentation; monetization + data for grants; networking + security for the requests crossing the trust boundary.
+- **Saves fail or progress duplicates:** data → security; add architecture when join or shutdown order is in doubt, studio-mcp for live evidence.
+- **Shop UI or purchases break:** ui + input for presentation; monetization + data for grants; networking + security for the requests crossing the trust boundary.
 - **NPCs get stuck or cause lag:** npc-ai + physics; performance to measure; studio-mcp for the real navigation or population scenario.
-- **Onboarding or retention:** game-design + analytics → growth-design; player-psychology supplies hypotheses, analytics supplies the metrics.
+- **Works in Studio, broken live:** debugging first, then the domain that owns the broken code; publish-checklist when the fix may not be live yet.
+- **Onboarding or retention:** growth to diagnose, analytics to instrument the step in question.
 - **A new feature:** architecture to place it → the gameplay or design domains it touches → networking + security for everything the client sends.
-- **A release:** publish-checklist plus every domain the release changed; tooling for build/source parity, studio-mcp for live verification. Publishing itself stays the user's call.
+- **A release:** publish-checklist plus every domain the release changed; tooling for build/source parity, studio-mcp for live verification.
 
 ## Capability limits
 

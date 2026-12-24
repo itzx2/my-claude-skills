@@ -1,5 +1,9 @@
 # Full Roblox Brain adoption, 2026-10-22
 
+> Historical, as of Brain v2.3.1. The skills moved to `my-roblox-skills` in
+> October 2026, and its 2.0.0 follows Brain v3.0.1: 23 single-file skills. The
+> decision below, to take every Brain skill unchanged, still stands.
+
 The user directed adoption of all Brain skills as-is, including their resources,
 instead of the review's proposed local adaptations or exclusions. All 29 entries
 at `ceee4aaa5004502e2a51d78b3c33bba44d84742b` (Brain v2.3.1) are now verbatim.

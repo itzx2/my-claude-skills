@@ -34,7 +34,7 @@ The map writes each skill the way you will reach it:
 
 ## 2. Match the situation against the whole roster
 
-For **any Roblox-related task**, the Roblox skills live in their own plugin, **`my-roblox-skills`**. When the roster holds it, recommend **`/my-roblox-skills:ask-roblox`** for the domain routing (which of its 29 skills, in what order) and keep the engineering flow below for the process; start with `my-roblox-skills:roblox-collaboration-mode` either way. When the roster lacks it, say the plugin is not installed: `claude plugin install my-roblox-skills@my-claude-skills`.
+For **any Roblox-related task**, the Roblox skills live in their own plugin, **`my-roblox-skills`**. When the roster holds it, recommend **`/my-roblox-skills:ask-roblox`** for the domain routing (which of its domain skills, in what order) and keep the engineering flow below for the process. When the roster lacks it, say the plugin is not installed: `claude plugin install my-roblox-skills@my-claude-skills`.
 
 Weigh **every** entry in the roster against what the user described. The map below carries relationships no description states — which skill precedes which, and which of two overlapping skills wins — so use it for the skills it covers, and match the rest on their descriptions alone.
 

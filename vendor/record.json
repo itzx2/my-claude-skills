@@ -579,9 +579,9 @@
     },
     "roblox-brain": {
       "repo": "https://github.com/TabooHarmony/roblox-brain.git",
-      "pin": "ceee4aaa5004502e2a51d78b3c33bba44d84742b",
+      "pin": "df19f2545ec5eae64022cf22754b0ee29d6b6aa9",
       "discover": "SKILL.md",
-      "note": "Full user-directed adoption of all 29 skills from TabooHarmony/roblox-brain v2.3.1. Complete folders are preserved unchanged at the pin, with no local content patches or namespace rewriting. Since my-roblox-skills 1.0.0 they ship in their own plugin, plugins/my-roblox-skills (ADR 0006).",
+      "note": "Full user-directed adoption of all 23 skills from TabooHarmony/roblox-brain v3.0.1. Complete folders are preserved unchanged at the pin, with no local content patches or namespace rewriting. Since my-roblox-skills 1.0.0 they ship in their own plugin, plugins/my-roblox-skills (ADR 0006).",
       "skills": {
         "roblox-architecture": {
           "path": "skills/core/roblox-architecture",
@@ -590,10 +590,9 @@
           "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
         },
         "roblox-collaboration-mode": {
-          "path": "skills/core/roblox-collaboration-mode",
           "dest": "plugins/my-roblox-skills/skills/roblox-collaboration-mode",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Removed: loading it first made agents stop and ask where they should act. Its rules moved to roblox-studio-mcp and roblox-publish-checklist in v3.0.0; followed here."
         },
         "roblox-data": {
           "path": "skills/core/roblox-data",
@@ -602,22 +601,19 @@
           "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
         },
         "roblox-luau-core": {
-          "path": "skills/core/roblox-luau-core",
           "dest": "plugins/my-roblox-skills/skills/roblox-luau-core",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Merged into roblox-luau in v3.0.0; followed here."
         },
         "roblox-luau-patterns": {
-          "path": "skills/core/roblox-luau-patterns",
           "dest": "plugins/my-roblox-skills/skills/roblox-luau-patterns",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Merged into roblox-luau in v3.0.0; followed here."
         },
         "roblox-luau-types": {
-          "path": "skills/core/roblox-luau-types",
           "dest": "plugins/my-roblox-skills/skills/roblox-luau-types",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Merged into roblox-luau in v3.0.0; followed here."
         },
         "roblox-networking": {
           "path": "skills/core/roblox-networking",
@@ -638,10 +634,9 @@
           "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
         },
         "roblox-server-data": {
-          "path": "skills/core/roblox-server-data",
           "dest": "plugins/my-roblox-skills/skills/roblox-server-data",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Merged into roblox-data in v3.0.0; followed here."
         },
         "roblox-analytics": {
           "path": "skills/design/roblox-analytics",
@@ -650,16 +645,14 @@
           "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
         },
         "roblox-game-design": {
-          "path": "skills/design/roblox-game-design",
           "dest": "plugins/my-roblox-skills/skills/roblox-game-design",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Removed; its policy rules moved to roblox-monetization in v3.0.0; followed here."
         },
         "roblox-growth-design": {
-          "path": "skills/design/roblox-growth-design",
           "dest": "plugins/my-roblox-skills/skills/roblox-growth-design",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Merged into roblox-growth in v3.0.0; followed here."
         },
         "roblox-monetization": {
           "path": "skills/design/roblox-monetization",
@@ -668,10 +661,9 @@
           "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
         },
         "roblox-player-psychology": {
-          "path": "skills/design/roblox-player-psychology",
           "dest": "plugins/my-roblox-skills/skills/roblox-player-psychology",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Removed; its policy rules moved to roblox-monetization in v3.0.0; followed here."
         },
         "roblox-animation-vfx": {
           "path": "skills/gameplay/roblox-animation-vfx",
@@ -698,10 +690,9 @@
           "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
         },
         "roblox-gui": {
-          "path": "skills/gameplay/roblox-gui",
           "dest": "plugins/my-roblox-skills/skills/roblox-gui",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Merged into roblox-ui in v3.0.0; followed here."
         },
         "roblox-input": {
           "path": "skills/gameplay/roblox-input",
@@ -710,16 +701,14 @@
           "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
         },
         "roblox-lighting": {
-          "path": "skills/gameplay/roblox-lighting",
           "dest": "plugins/my-roblox-skills/skills/roblox-lighting",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Merged into roblox-building in v3.0.0; followed here."
         },
         "roblox-localization": {
-          "path": "skills/gameplay/roblox-localization",
           "dest": "plugins/my-roblox-skills/skills/roblox-localization",
-          "status": "verbatim",
-          "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+          "status": "skipped",
+          "note": "Merged into roblox-text in v3.0.0; followed here."
         },
         "roblox-npc-ai": {
           "path": "skills/gameplay/roblox-npc-ai",
@@ -756,9 +745,34 @@
           "dest": "plugins/my-roblox-skills/skills/roblox-tooling",
           "status": "verbatim",
           "note": "User-directed full upstream adoption on 2026-10-22: complete folder, unchanged at the recorded pin; no local content or namespace patches."
+        },
+        "roblox-luau": {
+          "path": "skills/core/roblox-luau",
+          "dest": "plugins/my-roblox-skills/skills/roblox-luau",
+          "status": "verbatim"
+        },
+        "roblox-growth": {
+          "path": "skills/design/roblox-growth",
+          "dest": "plugins/my-roblox-skills/skills/roblox-growth",
+          "status": "verbatim"
+        },
+        "roblox-text": {
+          "path": "skills/gameplay/roblox-text",
+          "dest": "plugins/my-roblox-skills/skills/roblox-text",
+          "status": "verbatim"
+        },
+        "roblox-ui": {
+          "path": "skills/gameplay/roblox-ui",
+          "dest": "plugins/my-roblox-skills/skills/roblox-ui",
+          "status": "verbatim"
+        },
+        "roblox-debugging": {
+          "path": "skills/tools/roblox-debugging",
+          "dest": "plugins/my-roblox-skills/skills/roblox-debugging",
+          "status": "verbatim"
         }
       },
-      "release": "v2.3.1",
+      "release": "v3.0.1",
       "license": {
         "spdx": "MIT",
         "path": "LICENSE",
