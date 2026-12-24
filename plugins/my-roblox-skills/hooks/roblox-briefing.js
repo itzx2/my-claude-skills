@@ -18,7 +18,8 @@
  * rules. Groups and combinations serve only multi-domain
  * tasks, so they stay in the router's ROUTES.md behind a pointer. The count
  * comes from the skills on disk, and the ownership rules
- * from ROUTES.md itself, so the briefing restates nothing it could drift from.
+ * from ROUTES.md itself. The one rule written out here is the pointer form's
+ * yes-before-irreversible-actions line, which names the skill holding the list.
  * The user-invoked skills are likewise read from their front matter on disk.
  *
  * The full route also points at the project's Roblox standards: the
@@ -285,7 +286,7 @@ function pointerBriefing(plugin, skills, invoked) {
   const lines = [
     `\`${plugin}\` holds ${skills.length} Roblox domain skills (\`${plugin}:roblox-*\`); this folder ` +
       `is not a Roblox project, so for Roblox work here, such as Studio through MCP, load the domain skills the task touches, and ` +
-      `get the user's yes before anything irreversible (\`${plugin}:roblox-publish-checklist\` lists what counts).`,
+      `get the user's yes before anything irreversible (\`${plugin}:roblox-publish-checklist\` lists what counts) or any action against real players, such as a ban.`,
   ];
   if (invoked.length) {
     lines.push(

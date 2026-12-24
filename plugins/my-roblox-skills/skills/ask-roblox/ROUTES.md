@@ -16,13 +16,13 @@ together.
 
 ## Owners
 
-- Publish-checklist owns the user's yes before anything irreversible: publishing, restarting live servers, uploading assets, live DataStore writes, products and passes, spending Robux, access settings. Writing the code or preparing the change needs none.
+- Publish-checklist owns the user's yes before anything irreversible: publishing a place, restarting or shutting down live servers, uploading assets, writing or deleting live DataStore keys, creating or changing developer products and passes, anything that spends Robux, changing access or audience settings. Banning or otherwise moderating real players needs the same yes. Writing the code or preparing the change needs none.
 - Architecture owns where code runs, startup order and teleports; luau owns what happens inside a module: scheduling, connections, cleanup, types.
 - Networking owns the remote's contract; security owns attacking it. Anything the client sends gets both.
 - Data owns everything stored or shared between servers: saves, leaderboards, MemoryStore, messaging.
 - UI owns layout, scaling and gamepad focus; input owns actions, binds and device paths; text owns what players read or write, filtering and translation.
-- The camera controller owns the camera; animation-vfx owns feedback effects on screen.
-- Building owns geometry, assets, lighting and post effects; physics owns anything in motion.
+- The camera controller owns the camera; animation-vfx owns Animator playback, particles and feedback effects; npc-ai owns how NPCs move.
+- Building owns geometry, assets, lighting and post effects; physics owns ragdolls, knockback, network ownership, hit queries and contact cost.
 - Analytics owns the events a game sends; growth owns reading the dashboard, experiments and LiveOps.
 - Monetization owns purchase code and purchase policy, with data and security owning the durable, authorized grant.
 - Performance owns measurement: it starts from a measured scenario.

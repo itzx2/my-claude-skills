@@ -112,15 +112,33 @@ try {
     const own = ['ask-roblox', 'setup-roblox-standards'].flatMap((n) =>
       fs.readdirSync(path.join(PLUGIN, 'skills', n), { recursive: true, withFileTypes: true })
         .filter((e) => e.isFile()).map((e) => path.join(e.parentPath || e.path, e.name)));
-    for (const file of [...own, HOOK, path.join(PLUGIN, 'README.md')]) {
-      const named = fs.readFileSync(file, 'utf8').match(/(?<=[`*:])roblox-[a-z-]+(?=[`*])/g) || [];
-      for (const n of named) assert.ok(skills.includes(n) || n === 'roblox-brain', `${path.basename(file)} names ${n}`);
+    const texts = [...own, path.join(PLUGIN, 'README.md')].map((f) => [path.basename(f), fs.readFileSync(f, 'utf8')]);
+    // The hook builds names from a variable, so read what it prints, not its source.
+    for (const [form, cwd] of [['full briefing', rojo], ['pointer briefing', web]]) {
+      const text = brief({ hook_event_name: 'SessionStart', cwd }).additionalContext;
+      assert.match(text, /roblox-publish-checklist|Publish-checklist/, form);
+      texts.push([form, text]);
     }
+    for (const [where, text] of texts) {
+      const named = text.match(/(?<=[`*:])roblox-[a-z-]+(?=[`*])/g) || [];
+      for (const n of named) assert.ok(skills.includes(n) || n === 'roblox-brain', `${where} names ${n}`);
+    }
+  });
+
+  test('the irreversible-actions rule covers everything publish-checklist lists', () => {
+    const checklist = fs.readFileSync(path.join(PLUGIN, 'skills', 'roblox-publish-checklist', 'SKILL.md'), 'utf8');
+    const list = checklist.match(/explicit yes at that moment: ([^\r\n]+?)\. Approval/);
+    assert.ok(list, 'publish-checklist no longer lists its actions the way this test reads them');
+    const actions = list[1].replace(/ \([^)]*\)/g, '').split(', ');
+    assert.ok(actions.length >= 5);
+    const rule = bullets(routes, 'Owners').find((l) => l.startsWith('- Publish-checklist'));
+    for (const a of actions) assert.ok(rule.includes(a), `ROUTES.md leaves out: ${a}`);
+    assert.match(rule, /moderating real players/);
   });
 
   test('the briefing carries the yes-before-irreversible-actions rule', () => {
     for (const event of ['SessionStart', 'SubagentStart']) for (const cwd of [rojo, web]) {
-      assert.match(brief({ hook_event_name: event, cwd }).additionalContext, /the user's yes before anything irreversible/);
+      assert.match(brief({ hook_event_name: event, cwd }).additionalContext, /the user's yes before anything irreversible[\s\S]*real players/);
     }
   });
 

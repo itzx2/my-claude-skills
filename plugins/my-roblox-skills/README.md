@@ -158,8 +158,8 @@ requires.
 
 **Router, setup skill and briefing:** `ask-roblox`, `setup-roblox-standards`
 and `hooks/roblox-briefing.js` are written in this repository by itzx2. The
-router's four domain groups and its ownership rules are
-adapted from roblox-brain's own structure. The standards sections that
+router's domain groups, owners and combinations are adapted from
+roblox-brain's own structure. The standards sections that
 `setup-roblox-standards` writes are derived from roblox-brain's domain skills,
 and each carries an attribution line saying so.
 

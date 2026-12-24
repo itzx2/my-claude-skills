@@ -749,27 +749,32 @@
         "roblox-luau": {
           "path": "skills/core/roblox-luau",
           "dest": "plugins/my-roblox-skills/skills/roblox-luau",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken with v3.0.1; merges roblox-luau-core, roblox-luau-patterns and roblox-luau-types."
         },
         "roblox-growth": {
           "path": "skills/design/roblox-growth",
           "dest": "plugins/my-roblox-skills/skills/roblox-growth",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken with v3.0.1; replaces roblox-growth-design."
         },
         "roblox-text": {
           "path": "skills/gameplay/roblox-text",
           "dest": "plugins/my-roblox-skills/skills/roblox-text",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken with v3.0.1; replaces roblox-localization."
         },
         "roblox-ui": {
           "path": "skills/gameplay/roblox-ui",
           "dest": "plugins/my-roblox-skills/skills/roblox-ui",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken with v3.0.1; replaces roblox-gui."
         },
         "roblox-debugging": {
           "path": "skills/tools/roblox-debugging",
           "dest": "plugins/my-roblox-skills/skills/roblox-debugging",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken with v3.0.1; new domain: live-only bugs, logs and tests."
         }
       },
       "release": "v3.0.1",
