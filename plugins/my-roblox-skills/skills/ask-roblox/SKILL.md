@@ -24,12 +24,12 @@ Break the situation into the questions it raises, and give each question its **o
 
 When the project has no Roblox standards (no `CODING_STANDARDS.md` at its root), recommend `/my-roblox-skills:setup-roblox-standards` first.
 
-Give the route, starting with the skill ROUTES.md names under **First**:
+Give the route:
 
 - each owner's exact invocation, in order, with one sentence on what it contributes;
 - the engineering skills, at the point in the order where they apply;
 - the capability the route needs that the session may lack (a Studio MCP bridge, Open Cloud access).
 
-Read a skill's `SKILL.md`, and its `references/full.md` where the depth matters, before stating what it does or advising that a step of it be skipped.
+Read a skill's `SKILL.md` before stating what it does or advising that a step of it be skipped.
 
 *Done when* the user could invoke the route top to bottom from your answer alone.

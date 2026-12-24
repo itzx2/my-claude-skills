@@ -47,7 +47,7 @@ ambiguity seen in Claude's marketplace importer. See
   them to the model** — tested on 2.1.299, both hot-reloaded and loaded at
   session start — so there those features are absent and the skills skip
   them silently. The panel and the band do not depend on them.
-- **`my-roblox-skills`** — the 29 Roblox domain skills from
+- **`my-roblox-skills`** — the 23 Roblox domain skills from
   [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain),
   the **`/my-roblox-skills:ask-roblox`** router,
   **`/my-roblox-skills:setup-roblox-standards`**, which writes a repo's own
@@ -259,7 +259,7 @@ plugins, are in the agent's Skill listing, which is why `ask-matt` reads both.
 
 The leading `/` below is a **marker for that distinction, not the invocation**. Installed as a plugin, every name here is prefixed: `/my-claude-skills:to-spec`, `my-claude-skills:grilling`, and so on. Only the legacy symlink install leaves them bare.
 
-Forty-seven of them are **vendored** — copied in from another repo rather than installed beside this one, so they ride the same install-and-brief path as everything else. Marked ⬇ below: thirty-two engineering and productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills), thirteen design-engineering skills (animation and interface craft) from [emilkowalski/skills](https://github.com/emilkowalski/skills), and two branch-lifecycle skills from [obra/superpowers](https://github.com/obra/superpowers). The twenty-nine Roblox skills from [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) ship in the separate `my-roblox-skills` plugin. [`vendor/record.json`](vendor/record.json) says which upstream, pin and status each one has; see [Vendored skills](#vendored-skills) for what changed on the way in.
+Forty-seven of them are **vendored** — copied in from another repo rather than installed beside this one, so they ride the same install-and-brief path as everything else. Marked ⬇ below: thirty-two engineering and productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills), thirteen design-engineering skills (animation and interface craft) from [emilkowalski/skills](https://github.com/emilkowalski/skills), and two branch-lifecycle skills from [obra/superpowers](https://github.com/obra/superpowers). The twenty-three Roblox skills from [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) ship in the separate `my-roblox-skills` plugin. [`vendor/record.json`](vendor/record.json) says which upstream, pin and status each one has; see [Vendored skills](#vendored-skills) for what changed on the way in.
 
 - **animate** ⬇ — build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits.
 - **animation-performance** ⬇ — keep web animations inside the frame budget, and find the cause when one drops frames.
@@ -405,41 +405,35 @@ Pin: [`c871c15`](https://github.com/JohnnyVizz/claude-kit/commit/c871c153ead54ad
 | --- | --- | --- |
 | [savvy-progress](plugins/savvy-progress) | patched | [plugin folder](https://github.com/JohnnyVizz/claude-kit/tree/c871c153ead54ad9547cc717d0f3e5a676c73986/plugins/savvy-progress) |
 
-#### [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) — 29 entries
+#### [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) — 23 entries
 
-Pin: [`ceee4aa`](https://github.com/TabooHarmony/roblox-brain/commit/ceee4aaa5004502e2a51d78b3c33bba44d84742b). Links point to the pinned source, including the original source of locally maintained forks.
+Pin: [`df19f25`](https://github.com/TabooHarmony/roblox-brain/commit/df19f2545ec5eae64022cf22754b0ee29d6b6aa9). Links point to the pinned source, including the original source of locally maintained forks.
 
 | Skill or plugin | Local status | Skill source |
 | --- | --- | --- |
-| [roblox-analytics](plugins/my-roblox-skills/skills/roblox-analytics) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/design/roblox-analytics/SKILL.md) |
-| [roblox-animation-vfx](plugins/my-roblox-skills/skills/roblox-animation-vfx) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-animation-vfx/SKILL.md) |
-| [roblox-architecture](plugins/my-roblox-skills/skills/roblox-architecture) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-architecture/SKILL.md) |
-| [roblox-audio](plugins/my-roblox-skills/skills/roblox-audio) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-audio/SKILL.md) |
-| [roblox-building](plugins/my-roblox-skills/skills/roblox-building) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-building/SKILL.md) |
-| [roblox-camera](plugins/my-roblox-skills/skills/roblox-camera) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-camera/SKILL.md) |
-| [roblox-cloud](plugins/my-roblox-skills/skills/roblox-cloud) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/tools/roblox-cloud/SKILL.md) |
-| [roblox-collaboration-mode](plugins/my-roblox-skills/skills/roblox-collaboration-mode) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-collaboration-mode/SKILL.md) |
-| [roblox-data](plugins/my-roblox-skills/skills/roblox-data) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-data/SKILL.md) |
-| [roblox-game-design](plugins/my-roblox-skills/skills/roblox-game-design) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/design/roblox-game-design/SKILL.md) |
-| [roblox-growth-design](plugins/my-roblox-skills/skills/roblox-growth-design) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/design/roblox-growth-design/SKILL.md) |
-| [roblox-gui](plugins/my-roblox-skills/skills/roblox-gui) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-gui/SKILL.md) |
-| [roblox-input](plugins/my-roblox-skills/skills/roblox-input) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-input/SKILL.md) |
-| [roblox-lighting](plugins/my-roblox-skills/skills/roblox-lighting) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-lighting/SKILL.md) |
-| [roblox-localization](plugins/my-roblox-skills/skills/roblox-localization) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-localization/SKILL.md) |
-| [roblox-luau-core](plugins/my-roblox-skills/skills/roblox-luau-core) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-luau-core/SKILL.md) |
-| [roblox-luau-patterns](plugins/my-roblox-skills/skills/roblox-luau-patterns) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-luau-patterns/SKILL.md) |
-| [roblox-luau-types](plugins/my-roblox-skills/skills/roblox-luau-types) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-luau-types/SKILL.md) |
-| [roblox-monetization](plugins/my-roblox-skills/skills/roblox-monetization) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/design/roblox-monetization/SKILL.md) |
-| [roblox-networking](plugins/my-roblox-skills/skills/roblox-networking) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-networking/SKILL.md) |
-| [roblox-npc-ai](plugins/my-roblox-skills/skills/roblox-npc-ai) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-npc-ai/SKILL.md) |
-| [roblox-performance](plugins/my-roblox-skills/skills/roblox-performance) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-performance/SKILL.md) |
-| [roblox-physics](plugins/my-roblox-skills/skills/roblox-physics) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/gameplay/roblox-physics/SKILL.md) |
-| [roblox-player-psychology](plugins/my-roblox-skills/skills/roblox-player-psychology) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/design/roblox-player-psychology/SKILL.md) |
-| [roblox-publish-checklist](plugins/my-roblox-skills/skills/roblox-publish-checklist) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/tools/roblox-publish-checklist/SKILL.md) |
-| [roblox-security](plugins/my-roblox-skills/skills/roblox-security) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-security/SKILL.md) |
-| [roblox-server-data](plugins/my-roblox-skills/skills/roblox-server-data) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/core/roblox-server-data/SKILL.md) |
-| [roblox-studio-mcp](plugins/my-roblox-skills/skills/roblox-studio-mcp) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/tools/roblox-studio-mcp/SKILL.md) |
-| [roblox-tooling](plugins/my-roblox-skills/skills/roblox-tooling) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/ceee4aaa5004502e2a51d78b3c33bba44d84742b/skills/tools/roblox-tooling/SKILL.md) |
+| [roblox-analytics](plugins/my-roblox-skills/skills/roblox-analytics) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/design/roblox-analytics/SKILL.md) |
+| [roblox-animation-vfx](plugins/my-roblox-skills/skills/roblox-animation-vfx) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-animation-vfx/SKILL.md) |
+| [roblox-architecture](plugins/my-roblox-skills/skills/roblox-architecture) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/core/roblox-architecture/SKILL.md) |
+| [roblox-audio](plugins/my-roblox-skills/skills/roblox-audio) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-audio/SKILL.md) |
+| [roblox-building](plugins/my-roblox-skills/skills/roblox-building) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-building/SKILL.md) |
+| [roblox-camera](plugins/my-roblox-skills/skills/roblox-camera) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-camera/SKILL.md) |
+| [roblox-cloud](plugins/my-roblox-skills/skills/roblox-cloud) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/tools/roblox-cloud/SKILL.md) |
+| [roblox-data](plugins/my-roblox-skills/skills/roblox-data) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/core/roblox-data/SKILL.md) |
+| [roblox-debugging](plugins/my-roblox-skills/skills/roblox-debugging) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/tools/roblox-debugging/SKILL.md) |
+| [roblox-growth](plugins/my-roblox-skills/skills/roblox-growth) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/design/roblox-growth/SKILL.md) |
+| [roblox-input](plugins/my-roblox-skills/skills/roblox-input) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-input/SKILL.md) |
+| [roblox-luau](plugins/my-roblox-skills/skills/roblox-luau) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/core/roblox-luau/SKILL.md) |
+| [roblox-monetization](plugins/my-roblox-skills/skills/roblox-monetization) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/design/roblox-monetization/SKILL.md) |
+| [roblox-networking](plugins/my-roblox-skills/skills/roblox-networking) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/core/roblox-networking/SKILL.md) |
+| [roblox-npc-ai](plugins/my-roblox-skills/skills/roblox-npc-ai) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-npc-ai/SKILL.md) |
+| [roblox-performance](plugins/my-roblox-skills/skills/roblox-performance) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/core/roblox-performance/SKILL.md) |
+| [roblox-physics](plugins/my-roblox-skills/skills/roblox-physics) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-physics/SKILL.md) |
+| [roblox-publish-checklist](plugins/my-roblox-skills/skills/roblox-publish-checklist) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/tools/roblox-publish-checklist/SKILL.md) |
+| [roblox-security](plugins/my-roblox-skills/skills/roblox-security) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/core/roblox-security/SKILL.md) |
+| [roblox-studio-mcp](plugins/my-roblox-skills/skills/roblox-studio-mcp) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/tools/roblox-studio-mcp/SKILL.md) |
+| [roblox-text](plugins/my-roblox-skills/skills/roblox-text) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-text/SKILL.md) |
+| [roblox-tooling](plugins/my-roblox-skills/skills/roblox-tooling) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/tools/roblox-tooling/SKILL.md) |
+| [roblox-ui](plugins/my-roblox-skills/skills/roblox-ui) | verbatim | [SKILL.md](https://github.com/TabooHarmony/roblox-brain/blob/df19f2545ec5eae64022cf22754b0ee29d6b6aa9/skills/gameplay/roblox-ui/SKILL.md) |
 
 #### Absorbed upstream material
 
@@ -522,11 +516,11 @@ committed every changed file in the repo as its final step.
 
 ### From TabooHarmony/roblox-brain
 
-All 29 complete skill folders ship in the `my-roblox-skills` plugin, under [`plugins/my-roblox-skills/skills/`](plugins/my-roblox-skills/skills), vendored unchanged from [v2.3.1 at `ceee4aa`](https://github.com/TabooHarmony/roblox-brain/tree/ceee4aaa5004502e2a51d78b3c33bba44d84742b). The vendor record marks every Brain entry as verbatim, including collaboration-mode and player-psychology. The earlier six-skill adaptations and namespace rewriting are removed at the user's direction. Upstream examples and advice are carried as-is; review observations remain research, not local patches.
+All 23 complete skill folders ship in the `my-roblox-skills` plugin, under [`plugins/my-roblox-skills/skills/`](plugins/my-roblox-skills/skills), vendored unchanged from [v3.0.1 at `df19f25`](https://github.com/TabooHarmony/roblox-brain/tree/df19f2545ec5eae64022cf22754b0ee29d6b6aa9). The vendor record marks every shipped Brain entry as verbatim; the eleven v2 skills that upstream merged or removed are recorded as skipped, and [the plugin README](plugins/my-roblox-skills/README.md#renamed-in-200) maps each old name to its new one. The earlier six-skill adaptations and namespace rewriting are removed at the user's direction. Upstream examples and advice are carried as-is; review observations remain research, not local patches.
 
-The upstream MIT license is preserved byte-for-byte at [`plugins/my-roblox-skills/licenses/roblox-brain-LICENSE`](plugins/my-roblox-skills/licenses/roblox-brain-LICENSE), inside the plugin so every install carries it. All sibling skills and their `references/full.md` resources are included; no Brain skill sets `disable-model-invocation: true`.
+The upstream MIT license is preserved byte-for-byte at [`plugins/my-roblox-skills/licenses/roblox-brain-LICENSE`](plugins/my-roblox-skills/licenses/roblox-brain-LICENSE), inside the plugin so every install carries it. Each v3 skill is a single `SKILL.md`; no Brain skill sets `disable-model-invocation: true`.
 
-**Dependencies:** Loading the skills requires no extra packages. Live operations depend on the host's actual tools: Studio/MCP for Studio work, shell/Git for repository workflows, and configured Open Cloud access for cloud operations. ProfileStore, UI frameworks, Rojo and other project libraries/tools remain conditional choices described by upstream, not mandatory plugin installs. Upstream Python/PyYAML/Luau tools are its CI dependencies, not runtime requirements for these Markdown skills. See [`docs/roblox-brain-full-adoption.md`](docs/roblox-brain-full-adoption.md) for exact payload verification and host limits.
+**Dependencies:** Loading the skills requires no extra packages. Live operations depend on the host's actual tools: Studio/MCP for Studio work, shell/Git for repository workflows, and configured Open Cloud access for cloud operations. UI frameworks, Rojo and other project libraries/tools remain conditional choices described by upstream, not mandatory plugin installs. Upstream Python/PyYAML/Luau tools are its CI dependencies, not runtime requirements for these Markdown skills. See [`docs/roblox-brain-full-adoption.md`](docs/roblox-brain-full-adoption.md) for the original adoption decision and host limits.
 
 ### From emilkowalski/skills
 
@@ -637,7 +631,7 @@ work, because a plugin install copies only that folder.
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | 13 animation and interface-craft skills | [`vendor/licenses/emilkowalski-LICENSE`](vendor/licenses/emilkowalski-LICENSE) |
 | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent | `using-git-worktrees` and `finishing-a-development-branch` (rewritten), and material absorbed into `karpathy-guidelines` and `ask-matt` | [`vendor/licenses/superpowers-LICENSE`](vendor/licenses/superpowers-LICENSE) |
 | [JohnnyVizz/claude-kit](https://github.com/JohnnyVizz/claude-kit) | johnnyvizz | the `savvy-progress` mod, patched | [`plugins/savvy-progress/LICENSE`](plugins/savvy-progress/LICENSE), also [`vendor/licenses/claude-kit-LICENSE`](vendor/licenses/claude-kit-LICENSE) |
-| [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) | TabooHarmony | all 29 Roblox domain skills, unchanged, and the domain structure `ask-roblox` routes by | [`plugins/my-roblox-skills/licenses/roblox-brain-LICENSE`](plugins/my-roblox-skills/licenses/roblox-brain-LICENSE) |
+| [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) | TabooHarmony | all 23 Roblox domain skills, unchanged, and the domain structure `ask-roblox` routes by | [`plugins/my-roblox-skills/licenses/roblox-brain-LICENSE`](plugins/my-roblox-skills/licenses/roblox-brain-LICENSE) |
 | [forrestchang/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (now under multica-ai) | Forrest Chang | `karpathy-guidelines`, extended here with a *Claim on evidence* subsection; it distils [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding | declared `license: MIT` in the skill's own front matter, which travels with it; the repo has no separate LICENSE file |
 
 `project-brain` and `scrutinize` are original to this repo.

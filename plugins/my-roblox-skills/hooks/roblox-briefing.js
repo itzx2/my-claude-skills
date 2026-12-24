@@ -2,9 +2,9 @@
 /**
  * SessionStart and SubagentStart hook: brief every agent on the Roblox skills.
  *
- * The 29 domain skills are model-invocable, so their descriptions already sit
+ * The domain skills are model-invocable, so their descriptions already sit
  * in each agent's Skill listing. What a listing cannot carry is the route:
- * which skill comes first, which domain owns a question, and that the plugin's
+ * which domain owns a question when two touch it, and that the plugin's
  * user-invoked skills, such as `/my-roblox-skills:ask-roblox`, exist at all
  * (they are hidden from the listing). A subagent never sees the main session's
  * SessionStart context, so the same briefing is injected at SubagentStart too.
@@ -14,11 +14,12 @@
  * two-line pointer, because Roblox work also happens through a Studio MCP
  * bridge with no repository open.
  *
- * The full route inlines only what every Roblox task needs: the first skill
- * and the ownership rules. Groups and combinations serve only multi-domain
+ * The full route inlines only what every Roblox task needs: the ownership
+ * rules. Groups and combinations serve only multi-domain
  * tasks, so they stay in the router's ROUTES.md behind a pointer. The count
- * comes from the skills on disk, and the first skill and the ownership rules
- * from ROUTES.md itself, so the briefing restates nothing it could drift from.
+ * comes from the skills on disk, and the ownership rules
+ * from ROUTES.md itself. The one rule written out here is the pointer form's
+ * yes-before-irreversible-actions line, which names the skill holding the list.
  * The user-invoked skills are likewise read from their front matter on disk.
  *
  * The full route also points at the project's Roblox standards: the
@@ -245,19 +246,14 @@ function standardsLine(plugin, invoked, root) {
 }
 
 function fullBriefing(plugin, skills, invoked, { reasons, root }, subagent) {
-  const invocation = (name) => `\`${plugin}:${name}\``;
-  const first = (routesSection('First').match(/`(roblox-[a-z-]+)`/) || [])[1];
   const lines = [
     '# Roblox skills',
     '',
     `This folder is a Roblox project (${reasons.join(', ')}), and \`${plugin}\` holds ` +
       `${skills.length} Roblox domain skills, all in your Skill listing.`,
     '',
-    first
-      ? `**Every Roblox task starts with ${invocation(first)}**, then the domain skills that ` +
-        'own its questions, loaded before writing or judging Roblox code.'
-      : '**Every Roblox task loads the domain skills that own its questions** before ' +
-        'writing or judging Roblox code.',
+    '**Every Roblox task loads the domain skills that own its questions**, and reads each ' +
+      'whole `SKILL.md`, before writing or judging Roblox code. Prefer them over memory for Roblox APIs.',
   ];
 
   const standards = standardsLine(plugin, invoked, root);
@@ -287,11 +283,10 @@ function fullBriefing(plugin, skills, invoked, { reasons, root }, subagent) {
 }
 
 function pointerBriefing(plugin, skills, invoked) {
-  const first = (routesSection('First').match(/`(roblox-[a-z-]+)`/) || [])[1];
-  const start = first ? `start with \`${plugin}:${first}\`` : 'load the domain skills the task touches';
   const lines = [
     `\`${plugin}\` holds ${skills.length} Roblox domain skills (\`${plugin}:roblox-*\`); this folder ` +
-      `is not a Roblox project, so for Roblox work here, such as Studio through MCP, ${start}.`,
+      `is not a Roblox project, so for Roblox work here, such as Studio through MCP, load the domain skills the task touches, and ` +
+      `get the user's yes before anything irreversible (\`${plugin}:roblox-publish-checklist\` lists what counts) or any action against real players, such as a ban.`,
   ];
   if (invoked.length) {
     lines.push(

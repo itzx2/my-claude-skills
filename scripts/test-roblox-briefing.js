@@ -3,7 +3,7 @@
 
 // Fixture tests for plugins/my-roblox-skills/hooks/roblox-briefing.js: which
 // folders get the full route, which get the pointer, that subagents get theirs,
-// that the first skill and ownership rules come from ROUTES.md, that the
+// that the ownership rules come from ROUTES.md, that the
 // user-invoked skills come from disk, and the standards pointer or setup line.
 //
 // The hook reads the plugin it ships in, found from its own location, so a
@@ -81,7 +81,7 @@ try {
     const out = brief({ hook_event_name: 'SessionStart', cwd: rojo });
     assert.equal(out.hookEventName, 'SessionStart');
     assert.match(out.additionalContext, /is a Roblox project \(default\.project\.json\)/);
-    assert.match(out.additionalContext, /starts with `my-roblox-skills:roblox-collaboration-mode`/);
+    assert.match(out.additionalContext, /Every Roblox task loads the domain skills that own its questions/);
   });
 
   test('ROUTES.md groups every installed domain skill exactly once', () => {
@@ -108,12 +108,37 @@ try {
     for (const line of bullets(routes, 'Owners')) assert.ok(text.includes(line), `missing: ${line}`);
   });
 
-  test('the first skill comes from the First section of ROUTES.md', () => {
-    const hook = pluginCopy('first-moved', (t) => t.replace('`roblox-collaboration-mode` is loaded first', '`roblox-architecture` is loaded first'));
-    for (const cwd of [rojo, web]) {
-      const text = brief({ hook_event_name: 'SessionStart', cwd }, { hook }).additionalContext;
-      assert.match(text, /my-roblox-skills:roblox-architecture`/);
-      assert.doesNotMatch(text, /roblox-collaboration-mode/);
+  test('every skill the router, setup skill and briefing name is installed', () => {
+    const own = ['ask-roblox', 'setup-roblox-standards'].flatMap((n) =>
+      fs.readdirSync(path.join(PLUGIN, 'skills', n), { recursive: true, withFileTypes: true })
+        .filter((e) => e.isFile()).map((e) => path.join(e.parentPath || e.path, e.name)));
+    const texts = [...own, path.join(PLUGIN, 'README.md')].map((f) => [path.basename(f), fs.readFileSync(f, 'utf8')]);
+    // The hook builds names from a variable, so read what it prints, not its source.
+    for (const [form, cwd] of [['full briefing', rojo], ['pointer briefing', web]]) {
+      const text = brief({ hook_event_name: 'SessionStart', cwd }).additionalContext;
+      assert.match(text, /roblox-publish-checklist|Publish-checklist/, form);
+      texts.push([form, text]);
+    }
+    for (const [where, text] of texts) {
+      const named = text.match(/(?<=[`*:])roblox-[a-z-]+(?=[`*])/g) || [];
+      for (const n of named) assert.ok(skills.includes(n) || n === 'roblox-brain', `${where} names ${n}`);
+    }
+  });
+
+  test('the irreversible-actions rule covers everything publish-checklist lists', () => {
+    const checklist = fs.readFileSync(path.join(PLUGIN, 'skills', 'roblox-publish-checklist', 'SKILL.md'), 'utf8');
+    const list = checklist.match(/explicit yes at that moment: ([^\r\n]+?)\. Approval/);
+    assert.ok(list, 'publish-checklist no longer lists its actions the way this test reads them');
+    const actions = list[1].replace(/ \([^)]*\)/g, '').split(', ');
+    assert.ok(actions.length >= 5);
+    const rule = bullets(routes, 'Owners').find((l) => l.startsWith('- Publish-checklist'));
+    for (const a of actions) assert.ok(rule.includes(a), `ROUTES.md leaves out: ${a}`);
+    assert.match(rule, /moderating real players/);
+  });
+
+  test('the briefing carries the yes-before-irreversible-actions rule', () => {
+    for (const event of ['SessionStart', 'SubagentStart']) for (const cwd of [rojo, web]) {
+      assert.match(brief({ hook_event_name: event, cwd }).additionalContext, /the user's yes before anything irreversible[\s\S]*real players/);
     }
   });
 
@@ -170,7 +195,7 @@ try {
       assert.equal(out.hookEventName, event);
       assert.equal(out.additionalContext.split('\n').length, 2);
       assert.match(out.additionalContext, /is not a Roblox project/);
-      assert.match(out.additionalContext, /start with `my-roblox-skills:roblox-collaboration-mode`/);
+      assert.match(out.additionalContext, /load the domain skills the task touches/);
     }
   });
 

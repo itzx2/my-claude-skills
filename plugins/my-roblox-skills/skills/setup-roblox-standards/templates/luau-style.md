@@ -9,5 +9,5 @@
   *Why:* <one line, tied to a Luau or Roblox runtime fact>
   *Check:* <what a reviewer holding only the diff looks for>
 
-_Derived from `roblox-luau-core` and `roblox-luau-types` in TabooHarmony/roblox-brain (MIT) by `/my-roblox-skills:setup-roblox-standards`. Edits between this section's markers are replaced on the next run._
+_Derived from `roblox-luau` in TabooHarmony/roblox-brain (MIT) by `/my-roblox-skills:setup-roblox-standards`. Edits between this section's markers are replaced on the next run._
 <!-- my-roblox-skills:luau-style:end -->

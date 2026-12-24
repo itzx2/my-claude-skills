@@ -6,7 +6,7 @@ You are given the section, its domain skills, its template and the repo root.
 
 ## 1. Load
 
-Load `my-roblox-skills:roblox-collaboration-mode`, then only your section's domain skills. Read the template so your draft fits its format.
+Load only your section's domain skills. Read the template so your draft fits its format.
 
 *Done when* those skills are loaded and you know the template's rule groups and rule shape.
 

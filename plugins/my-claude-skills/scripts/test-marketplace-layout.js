@@ -10,10 +10,10 @@ const marketplace = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude-plugin/m
 const ROBLOX_OWN_SKILLS = ['ask-roblox', 'setup-roblox-standards'];
 // setup-roblox-standards' section templates and the domain skills each derives from (issue #24).
 const STANDARDS_SECTIONS = {
-  architecture: ['roblox-architecture', 'roblox-luau-patterns'],
+  architecture: ['roblox-architecture', 'roblox-luau'],
   'trust-boundary': ['roblox-networking', 'roblox-security'],
-  'player-data': ['roblox-data', 'roblox-server-data'],
-  'luau-style': ['roblox-luau-core', 'roblox-luau-types'],
+  'player-data': ['roblox-data'],
+  'luau-style': ['roblox-luau'],
 };
 
 function manifests(directory) {
