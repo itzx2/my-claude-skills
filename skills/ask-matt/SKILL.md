@@ -15,7 +15,7 @@ This routes over **every skill installed in this session** — the engineering s
 Answer from what is actually installed right now, never from memory of what this repo used to hold. Read both sources — each holds skills the other omits:
 
 - **Your Skill tool listing** — every model-invocable skill, with full descriptions. Covers plugin skills, environment skills, and anything the harness supplies. It is the *only* source for skills that arrive from outside this machine's plugin directory, such as claude.ai-managed plugins.
-- **The SessionStart briefings** — one block per plugin that ships a briefing, each covering only its own plugin: the block headed *Skills in the my-claude-skills plugin* from this one, *Roblox skills* from `my-roblox-skills`. They are **the only place skills with `disable-model-invocation: true` appear at all**: this plugin's briefing lists its hidden skills in a user-invoked section, and the Roblox briefing names its one, `/my-roblox-skills:ask-roblox`. Without this plugin's briefing, more than a third of the map below is invisible to you.
+- **The SessionStart briefings** — one block per plugin that ships a briefing, each covering only its own plugin: the block headed *Skills in the my-claude-skills plugin* from this one, *Roblox skills* from `my-roblox-skills`. They are **the only place skills with `disable-model-invocation: true` appear at all**: this plugin's briefing lists its hidden skills in a user-invoked section, and the Roblox briefing names its own. Without this plugin's briefing, more than a third of the map below is invisible to you.
 
 If this plugin's briefing is missing from context, say so rather than guessing — the roster is incomplete without it, and `claude plugin details <name>` will list a plugin's components on demand as a fallback.
 
@@ -54,7 +54,7 @@ Most paths run along one **main flow**, with three **on-ramps** merging onto it.
 
 ## The main flow: idea → ship
 
-1. **`/my-claude-skills:grill-with-docs`** — sharpen the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. Outside a working directory use `/my-claude-skills:grill-me`. Both run the same `grilling` primitive; `grill-with-docs` leaves the paper trail, so it wins wherever a repo exists to leave it in.
+1. **`/my-claude-skills:grill-with-docs`** — sharpen the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. Outside a working directory use `/my-claude-skills:grill-me`. Both run the same `grilling` primitive; `/my-claude-skills:grill-with-docs` leaves the paper trail, so it wins wherever a repo exists to leave it in.
 2. **Branch — can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/my-claude-skills:handoff`** in both directions:
    - **`/my-claude-skills:handoff`** out, then open a fresh session against that file,
    - **`/my-claude-skills:prototype`** to answer the question with throwaway code,
@@ -93,7 +93,7 @@ A starting situation that generates work, then merges onto the main flow.
 
 ## A long-running goal
 
-- **`/my-claude-skills:ea`** — your executive assistant, for work that outlives any single spec: hand it anything, and one long session stays in dialogue with you while background subagents do the work. It briefs them with context pointers (notes, commits) rather than pasted context, and keeps what it learns in a **wiki** the next session can read. A large chunk of work it takes through `to-spec`, `to-tickets` and `implement-spec` itself, and it runs `retro` on a sample of its subagents' sessions. Where `/my-claude-skills:implement-spec` builds one spec's tickets and stops, ea keeps going. Patched here with savvy-flow's discipline: it picks each subagent's model and effort per task and reads every diff before accepting the work. It was called `chief-of-staff` until upstream renamed it. Experimental upstream, so expect it to change between syncs.
+- **`/my-claude-skills:ea`** — your executive assistant, for work that outlives any single spec: hand it anything, and one long session stays in dialogue with you while background subagents do the work. It briefs them with context pointers (notes, commits) rather than pasted context, and keeps what it learns in a **wiki** the next session can read. A large chunk of work it takes through `/my-claude-skills:to-spec`, `/my-claude-skills:to-tickets` and `/my-claude-skills:implement-spec` itself, and it runs `/my-claude-skills:retro` on a sample of its subagents' sessions. Where `/my-claude-skills:implement-spec` builds one spec's tickets and stops, ea keeps going. Patched here with savvy-flow's discipline: it picks each subagent's model and effort per task and reads every diff before accepting the work. It was called `chief-of-staff` until upstream renamed it. Experimental upstream, so expect it to change between syncs.
 
 With the `savvy-progress` plugin loaded, every subagent either of them runs shows in its agents panel (model, context, cost, time), and the Subagents band above the prompt reopens the panel after you close it (`/agents-info` toggles it too). Both skills also report plans and steps to the mod's tools when those are present; the desktop app does not expose them, so there that part is skipped.
 
@@ -128,7 +128,7 @@ A **phase** is a chunk of work inside a session — the grilling, the implementa
 - **Continue** — stay put. Costs nothing, loses nothing.
 - **`/clear`** — empty the window, when nothing here matters to what's next.
 - **`/my-claude-skills:handoff`** — write a portable markdown file. Narrow: a **new harness**, a **new directory**, a **colleague**, or forking a side task **mid-phase**. What it buys is portability. It fills a fixed template and is done only when a fresh agent could take the next action from the file alone.
-- **`/my-claude-skills:claude-handoff`** — the same compaction, but it *launches* rather than saves: the summary becomes a background agent's prompt via `claude --bg`, running immediately in the current directory. Pick it over `handoff` when the next session should start now and unattended; pick `handoff` when a human, another harness, or a later you will pick the work up.
+- **`/my-claude-skills:claude-handoff`** — the same compaction, but it *launches* rather than saves: the summary becomes a background agent's prompt via `claude --bg`, running immediately in the current directory. Pick it over `/my-claude-skills:handoff` when the next session should start now and unattended; pick `/my-claude-skills:handoff` when a human, another harness, or a later you will pick the work up.
 - **Subagent** — send a tightly-scoped task to its own window and get a report back.
 - **`/compact`** — compress this context and seed a fresh session with it. The **default**, at the bottom of the tree rather than the first reach.
 
@@ -138,9 +138,9 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree — the fiv
 
 Off the main flow. Each line carries what its description omits — reach for the roster's description for the rest.
 
-- **`/my-claude-skills:grill-me`** — the same interview as `/my-claude-skills:grill-with-docs` but **stateless**. For when there is no repo under the work. In a working directory, `grill-with-docs` is strictly better.
+- **`/my-claude-skills:grill-me`** — the same interview as `/my-claude-skills:grill-with-docs` but **stateless**. For when there is no repo under the work. In a working directory, `/my-claude-skills:grill-with-docs` is strictly better.
 - **`/my-claude-skills:software-factory`** — experimental vocabulary and design checklist for an agent system driven by tickets, PRs, and schedules. Recommend it alongside a grilling session when designing the factory's services and tasks; it does not build or run the system. User-invoked.
-- **`/my-claude-skills:loop-me`** — grilling aimed specifically at the **specs for workflows you want to build**, inside this workspace. Where `grill-with-docs` sharpens one idea, this one is for repeatedly turning "I want a thing that does X" into a spec you can hand to `/my-claude-skills:to-spec`.
+- **`/my-claude-skills:loop-me`** — grilling aimed specifically at the **specs for workflows you want to build**, inside this workspace. Where `/my-claude-skills:grill-with-docs` sharpens one idea, this one is for repeatedly turning "I want a thing that does X" into a spec you can hand to `/my-claude-skills:to-spec`.
 - **`grilling`** — the interview primitive: rounds, the frontier, facts are the agent's job and decisions are yours. `/my-claude-skills:triage`, `/my-claude-skills:wayfinder` and `/my-claude-skills:improve-codebase-architecture` all run it internally. Reach for it directly to get the interview with no wrapper.
 - **`prototype`** — throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype is kept as a **primary source** on a `prototype/<name>` branch off main, pointed at from the implementation issue.
 - **`research`** — the cited file it leaves is material to take *into* `/my-claude-skills:grill-with-docs`. Research feeds the thinking; it doesn't replace it.

@@ -306,7 +306,7 @@
           "status": "patched",
           "patches": [
             {
-              "purpose": "Make it model-invocable, so animate's 'stop and invoke pick-ui-library' resolves: drop disable-model-invocation and replace the description's 'only runs when explicitly invoked' with real trigger conditions.",
+              "purpose": "Make it model-invocable, so an agent about to hand-roll a component or add a frontend dependency reaches it unprompted (animate reads the file by path, so it no longer depends on this): drop disable-model-invocation and give the description trigger conditions.",
               "checks": [
                 {
                   "absent": "disable-model-invocation"
@@ -329,23 +329,28 @@
         },
         "animation-performance": {
           "path": "skills/animation-performance",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: dropped frames, which no shipped skill diagnosed."
         },
         "choreograph": {
           "path": "skills/choreograph",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: several elements moving on one event."
         },
         "gestures": {
           "path": "skills/gestures",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: drag, swipe and sheet interactions in depth."
         },
         "interrupt-ui": {
           "path": "skills/interrupt-ui",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: testing that running animations can be interrupted."
         },
         "remove-animations": {
           "path": "skills/remove-animations",
-          "status": "verbatim"
+          "status": "verbatim",
+          "note": "Taken in the 2026-12 sync to complete the motion set: the subtracting counterpart to find-animation-opportunities."
         },
         "animate-expo": {
           "path": "skills/animate-expo",
@@ -407,7 +412,7 @@
         "finishing-a-development-branch": {
           "path": "skills/finishing-a-development-branch",
           "status": "forked",
-          "note": "Rewritten from v6.3.0, like using-git-worktrees. 2026-12 sync merged v7.1.0's never-committed-files rule."
+          "note": "Rewritten from v6.3.0, like using-git-worktrees. 2026-12 sync merged v7.1.0's never-committed-files rule, widened to every ignored file in place of its check for superpowers' own .superpowers/ folders."
         },
         "verification-before-completion": {
           "path": "skills/verification-before-completion",

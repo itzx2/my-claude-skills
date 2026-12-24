@@ -16,9 +16,11 @@ GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
 BRANCH=$(git branch --show-current)
 START_HEAD=$(git rev-parse --verify HEAD 2>/dev/null || echo unborn)
-echo "START_HEAD=$START_HEAD"   # step 2 needs this value; shell variables do not outlive the call
+printf 'GIT_DIR=%s\nGIT_COMMON=%s\nBRANCH=%s\nSTART_HEAD=%s\n' "$GIT_DIR" "$GIT_COMMON" "$BRANCH" "$START_HEAD"
 git rev-parse --show-superproject-working-tree 2>/dev/null   # a path here means submodule
 ```
+
+Keep the printed `START_HEAD` for step 2: shell variables do not outlive the call.
 
 **`GIT_DIR` differs from `GIT_COMMON`, and no superproject path** — you are already isolated. State where, and on what, then go to step 3:
 

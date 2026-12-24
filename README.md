@@ -543,12 +543,11 @@ name. `ask-emil` routes only Emil's set, which `ask-matt` already covers.
 `ui-research` were left out to keep the set to motion.
 
 **Changed on the way in:** `pick-ui-library`'s front matter only. Upstream it
-sets `disable-model-invocation: true`, which made it invisible to the agent —
-and left `animate`'s "stop and invoke `pick-ui-library`" pointing at something
-the agent could never reach. Since the skill exists precisely to catch an agent
-about to hand-roll a dropdown or install an abandoned package, it can't do that
-job if only a human can start it. The flag is dropped here, so the pointer in
-`animate` resolves.
+sets `disable-model-invocation: true`, which hides it from the agent. `animate`
+still reaches it, by reading the file, but nothing else would. The skill exists
+to catch an agent about to hand-roll a dropdown or install an abandoned package,
+and it can't do that job if only a human can start it, so the flag is dropped
+here.
 
 Its description gains trigger conditions with the flag gone: before adding a
 frontend dependency, and before hand-rolling a toast, drawer, dropdown, dialog,
@@ -577,8 +576,8 @@ re-pulling from upstream stays a clean copy rather than a merge:
 `using-git-worktrees` and `finishing-a-development-branch`, taken from
 [obra/superpowers](https://github.com/obra/superpowers) at `6.3.0`, with the
 safety fixes from `7.1.0` merged by hand in the 2026-12 sync: a new worktree is
-checked for the commits it should start from, and never-committed files are never
-deleted without an answer about those files. They close
+checked for the commits it should start from, and never-committed work, ignored files
+such as `.env` included, is never deleted without an answer about it. They close
 the one real hole in the main flow: `/implement` ended at "commit to the
 current branch" and nothing said what happened to the branch after that. Both
 are wired into `/implement` — the first opens the branch lifecycle, the second
@@ -620,8 +619,9 @@ expression"), it hard-codes another maintainer's stated preferences as
 doctrine, and the harness already covers the substance. The two load-bearing
 rules — verify a suggestion against this codebase before implementing it, and
 clarify every unclear item before starting any of them — are worth a short
-skill written here, not a vendoring. The other nine superpowers skills all
-duplicate something this repo already does better.
+skill written here, not a vendoring. Of the other ten superpowers skills,
+nine duplicate something this repo already does better, and
+`diagnosing-superpowers` only diagnoses superpowers itself.
 
 ## Credits and licenses
 

@@ -19,17 +19,20 @@ Red — report the failures and stop. The integration menu comes after a green s
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
 WORKTREE_PATH=$(git rev-parse --show-toplevel)
+printf 'GIT_DIR=%s\nGIT_COMMON=%s\nWORKTREE_PATH=%s\n' "$GIT_DIR" "$GIT_COMMON" "$WORKTREE_PATH"
 ```
 
-Capture `WORKTREE_PATH` **now**, while you are still inside the workspace — step 5 changes directory before step 6 needs the value.
+Keep the printed `WORKTREE_PATH`: step 5 changes directory before step 6 needs it, and shell variables do not outlive the call.
 
 In a worktree, also list what exists nowhere else:
 
 ```bash
-git status --porcelain -uall
+git status --porcelain -uall --ignored=matching
 ```
 
-Anything it prints was **never committed**: no branch holds it and git history cannot bring it back. The tests and the integration can go ahead, but the worktree stays until the user has decided about those files (step 6).
+Every line is work **never committed**: no branch holds it and git history cannot bring it back. Lines starting `!!` are ignored by git, and `git worktree remove` deletes those without refusing. Set aside the `!!` lines the project can rebuild — installed dependencies, build output, caches. Everything else counts, a `.env`, a local database and your notes included; when unsure, it counts.
+
+The tests and the integration can go ahead, but while anything counts, the worktree stays until the user has decided about it (step 6).
 
 | State | Menu | Cleanup |
 | --- | --- | --- |
@@ -117,20 +120,20 @@ Runs for option 1 and for a confirmed discard. Options 2 and 3 preserve the work
 
 **`GIT_DIR` == `GIT_COMMON`** — a normal repo, nothing to clean. Done.
 
-**`WORKTREE_PATH` under `.worktrees/`, `worktrees/`, or the worktree directory your instructions name** — the `using-git-worktrees` convention created this, so cleanup belongs here. Look again for never-committed files first:
+**`WORKTREE_PATH` under `.worktrees/`, `worktrees/`, or the worktree directory your instructions name** — the `using-git-worktrees` convention created this, so cleanup belongs here. Look again for never-committed files first, with the path step 2 printed:
 
 ```bash
-git -C "$WORKTREE_PATH" status --porcelain -uall
+git -C "<WORKTREE_PATH>" status --porcelain -uall --ignored=matching
 ```
 
-Nothing printed — remove it:
+Nothing that counts — remove it:
 
 ```bash
-git worktree remove "$WORKTREE_PATH"
+git worktree remove "<WORKTREE_PATH>"
 git worktree prune   # self-healing: clears stale registrations
 ```
 
-Files printed, or removal refused with `contains modified or untracked files` — stop cleanup, leave the worktree, its files and its branch as they are, and ask:
+Anything that counts, or removal refused with `contains modified or untracked files` — stop cleanup, leave the worktree, its files and its branch as they are, and ask:
 
 ```
 I stopped before removing the worktree at <path>: these files were never
@@ -146,7 +149,9 @@ committed and exist nowhere else.
 Which?
 ```
 
-Only an answer about these files settles it; "clean up" or "remove the worktree" was said before the user saw the list. `--force`, `rm`, `git clean` and `git restore` all destroy the work the same way, so each waits on option 3. No answer means option 4: finish the rest, and end with the file list and the question.
+Offer option 1 only where the commit will survive: leave it out when discarding, because the branch is deleted next, and for ignored files, which are often secrets. For option 2, a file that already exists at the destination keeps its place; give the moved one another name.
+
+Only an answer about these files settles it; "clean up" or "remove the worktree" was said before the user saw the list. `--force`, `rm`, `git clean`, `git checkout`, `git restore` and `git stash` all delete the files or hide them, so each waits on option 3. No answer means option 4: finish the rest, and end with the file list and the question.
 
 Carry out the choice, then carry on. A commit made for option 1 lands after the merge in step 5, so merge the branch again before dropping it.
 
@@ -172,7 +177,7 @@ MAIN_ROOT=$(git -C "$(git rev-parse --git-common-dir)/.." rev-parse --show-tople
 cd "$MAIN_ROOT"
 ```
 
-Clean up the workspace (step 6), then `git branch -D <feature-branch>`. The list above names commits, so never-committed files still go through step 6's question; while the worktree stays, so does the branch.
+Clean up the workspace (step 6), then `git branch -D <feature-branch>`. The list above names commits, so never-committed files still go through step 6's question, with option 1 left out; while the worktree stays, so does the branch.
 
 ## Done when
 
