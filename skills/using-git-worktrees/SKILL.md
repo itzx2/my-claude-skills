@@ -15,6 +15,8 @@ Run these every time. Harness-created isolation and submodules both look like a 
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
 BRANCH=$(git branch --show-current)
+START_HEAD=$(git rev-parse --verify HEAD 2>/dev/null || echo unborn)
+echo "START_HEAD=$START_HEAD"   # step 2 needs this value; shell variables do not outlive the call
 git rev-parse --show-superproject-working-tree 2>/dev/null   # a path here means submodule
 ```
 
@@ -35,7 +37,24 @@ On a decline, work in place and go to step 3.
 
 ### Native tool first
 
-Reach for the harness's own worktree tool — `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, a `--worktree` flag. A native tool owns placement, branch creation and cleanup, so the harness can see and manage what it made; `git worktree add` alongside one leaves state the harness cannot account for. Use it, then go to step 3.
+Reach for the harness's own worktree tool — `EnterWorktree`, `WorktreeCreate`, a `/worktree` command, a `--worktree` flag. A native tool owns placement, branch creation and cleanup, so the harness can see and manage what it made; `git worktree add` alongside one leaves state the harness cannot account for. Use it, passing `START_HEAD` where the tool accepts a base ref.
+
+Some tools move the session into the new worktree (`EnterWorktree` does); others leave you where you were and return a path. Either way, everything from here on runs in the new worktree.
+
+**Verify the base.** A native tool may branch from the remote's default branch, which leaves unpushed local commits behind — a plan you just committed, say. In the new worktree, with the value step 1 printed (skip this when it printed `unborn`):
+
+```bash
+START_HEAD=<value from step 1>
+if [ "$(git rev-parse HEAD)" != "$START_HEAD" ]; then
+  if git merge-base --is-ancestor HEAD "$START_HEAD"; then
+    git merge --ff-only "$START_HEAD"
+  elif ! git merge-base --is-ancestor "$START_HEAD" HEAD; then
+    echo "DIVERGED: worktree=$(git rev-parse --short HEAD) start=$START_HEAD"
+  fi
+fi
+```
+
+`DIVERGED`, or a refused fast-forward, is the user's call: ask which commit to build on. Otherwise go to step 3.
 
 ### Git fallback
 
@@ -45,13 +64,13 @@ With no native tool, pick the directory in this order — a stated preference be
 2. An existing `.worktrees/`, else an existing `worktrees/`. Both present: `.worktrees/` wins.
 3. Default to `.worktrees/` at the project root.
 
-A project-local worktree directory is **ignored** before anything goes in it, so its contents stay out of the repo:
+A project-local worktree directory is **ignored** before anything goes in it, so its contents stay out of the repo. Check the directory you picked, with its trailing slash, because a `.worktrees/` rule does not match a bare name that does not exist yet:
 
 ```bash
-git check-ignore -q .worktrees    # exit 0 = ignored, safe to proceed
+git check-ignore -q "<directory>/"    # exit 0 = ignored, safe to proceed
 ```
 
-Not ignored: add the directory to `.gitignore` and commit that change first. An unignored worktree directory commits its whole tree into the repository.
+A directory outside the repo needs no check. Not ignored (exit 1): add the directory to `.gitignore` and commit that change first. An unignored worktree directory commits its whole tree into the repository.
 
 ```bash
 git worktree add "<location>/<branch-name>" -b "<branch-name>"
@@ -68,9 +87,11 @@ Install what the project declares:
 [ -f package.json ] && npm install
 [ -f Cargo.toml ] && cargo build
 [ -f requirements.txt ] && pip install -r requirements.txt
-[ -f pyproject.toml ] && poetry install
+{ [ -f poetry.lock ] || grep -q '\[tool\.poetry\]' pyproject.toml 2>/dev/null; } && poetry install
 [ -f go.mod ] && go mod download
 ```
+
+Work that spans several repos gets a worktree in each, all on the same branch name.
 
 Then run the suite. The **baseline** is what makes every later failure attributable — with one, a red test is yours; without one, it could have been red on arrival.
 
@@ -88,6 +109,7 @@ Red — report the failures and ask whether to proceed or investigate. Working o
 
 - [ ] The detection commands have run, and their verdict is stated.
 - [ ] The workspace exists — native tool, git fallback, or in place by consent.
+- [ ] The workspace contains every commit `START_HEAD` had.
 - [ ] Any project-local worktree directory is ignored.
 - [ ] Dependencies are installed and the baseline has run, with its result reported.
 

@@ -2,7 +2,7 @@
 
 `savvy-progress` (vendored from JohnnyVizz/claude-kit) draws a live panel of
 every subagent and a band above the prompt, which is what makes
-`chief-of-staff` and `implement-spec` runs watchable. It could live inside the `my-claude-skills`
+`chief-of-staff` (since renamed `ea`) and `implement-spec` runs watchable. It could live inside the `my-claude-skills`
 plugin — Claude Code 2.1.299 validates one `hooks/hooks.json` holding both its
 hooks module and our command hooks — but it is listed as a second plugin in
 this marketplace instead, enabled by a second line in `enabledPlugins`.

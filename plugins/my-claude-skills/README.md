@@ -42,7 +42,7 @@ ambiguity seen in Claude's marketplace importer. See
   should cost only the panel — see [`docs/adr/0005`](docs/adr/0005-the-progress-mod-ships-as-its-own-plugin.md).
 
   The mod also registers two tools, `progress` (a planned-task bar) and
-  `step` (per-step progress on each subagent's row), and `chief-of-staff` and
+  `step` (per-step progress on each subagent's row), and `ea` and
   `implement-spec` call them when present. **The desktop app does not hand
   them to the model** — tested on 2.1.299, both hot-reloaded and loaded at
   session start — so there those features are absent and the skills skip
@@ -255,25 +255,28 @@ plugins, are in the agent's Skill listing, which is why `ask-matt` reads both.
 
 ## Skills
 
-46 skills in `my-claude-skills`. The Roblox skills are listed in [the `my-roblox-skills` README](plugins/my-roblox-skills/README.md). `/name` marks the ones Claude Code hides from the agent (`disable-model-invocation`), which only you can trigger — the rest the agent may invoke itself. This list is written by hand; the per-session briefing is generated from front matter and needs no edit here.
+50 skills in `my-claude-skills`. The Roblox skills are listed in [the `my-roblox-skills` README](plugins/my-roblox-skills/README.md). `/name` marks the ones Claude Code hides from the agent (`disable-model-invocation`), which only you can trigger — the rest the agent may invoke itself. This list is written by hand; the per-session briefing is generated from front matter and needs no edit here.
 
 The leading `/` below is a **marker for that distinction, not the invocation**. Installed as a plugin, every name here is prefixed: `/my-claude-skills:to-spec`, `my-claude-skills:grilling`, and so on. Only the legacy symlink install leaves them bare.
 
-Forty-three of them are **vendored** — copied in from another repo rather than installed beside this one, so they ride the same install-and-brief path as everything else. Marked ⬇ below: thirty-three engineering and productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills), eight design-engineering skills (animation and interface craft) from [emilkowalski/skills](https://github.com/emilkowalski/skills), and two branch-lifecycle skills from [obra/superpowers](https://github.com/obra/superpowers). The twenty-nine Roblox skills from [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) ship in the separate `my-roblox-skills` plugin. [`vendor/record.json`](vendor/record.json) says which upstream, pin and status each one has; see [Vendored skills](#vendored-skills) for what changed on the way in.
+Forty-seven of them are **vendored** — copied in from another repo rather than installed beside this one, so they ride the same install-and-brief path as everything else. Marked ⬇ below: thirty-two engineering and productivity skills from [mattpocock/skills](https://github.com/mattpocock/skills), thirteen design-engineering skills (animation and interface craft) from [emilkowalski/skills](https://github.com/emilkowalski/skills), and two branch-lifecycle skills from [obra/superpowers](https://github.com/obra/superpowers). The twenty-nine Roblox skills from [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) ship in the separate `my-roblox-skills` plugin. [`vendor/record.json`](vendor/record.json) says which upstream, pin and status each one has; see [Vendored skills](#vendored-skills) for what changed on the way in.
 
 - **animate** ⬇ — build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits.
+- **animation-performance** ⬇ — keep web animations inside the frame budget, and find the cause when one drops frames.
 - **animation-vocabulary** ⬇ — reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in).
 - **apple-design** ⬇ — Apple's approach to interface design and fluid, physical motion, translated for the web.
 - **/ask-matt** ⬇ — ask which skill or flow fits your situation. Forked: it routes this plugin's whole roster, not just Matt's.
-- **/chief-of-staff** ⬇ — pursue a long-running goal in a single session by co-ordinating subagents.
+- **choreograph** ⬇ — coordinate several elements that animate together: what moves, in what order, how much they overlap, and what stays still.
 - **/claude-handoff** ⬇ — hand the current conversation off to a fresh background agent that picks up the work immediately. Deliberately *not* aligned with `/handoff`: it seeds an agent's prompt rather than writing a file, so none of the live-brief rules apply to it.
 - **code-review** ⬇ — review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?).
 - **codebase-design** ⬇ — shared vocabulary for designing deep modules.
 - **diagnosing-bugs** ⬇ — diagnosis loop for hard bugs and performance regressions.
 - **domain-modeling** ⬇ — build and sharpen a project's domain model.
+- **/ea** ⬇ — your executive assistant: hand it anything, it delegates to subagents and keeps what it learns in a wiki. Called `chief-of-staff` before 4.0.0.
 - **emil-design-eng** ⬇ — Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.
 - **find-animation-opportunities** ⬇ — search a codebase or UI for places that don't animate but should, and reject everything that shouldn't.
 - **finishing-a-development-branch** ⬇ — decide how finished work gets integrated — merge locally, open a PR, or keep the branch — then execute that choice and clean up the workspace.
+- **gestures** ⬇ — build drag, swipe and sheet interactions that track the finger 1:1 and stay interruptible.
 - **/grill-me** ⬇ — a relentless interview to sharpen a plan or design.
 - **/grill-with-docs** ⬇ — a relentless interview to sharpen a plan or design, which also creates docs (ADRs and glossary) as we go.
 - **grilling** ⬇ — grill the user relentlessly about a plan, decision, or idea.
@@ -282,19 +285,20 @@ Forty-three of them are **vendored** — copied in from another repo rather than
 - **/implement-spec** ⬇ — implement a whole spec on one integration branch, running implementer subagents across the tickets' ready frontier in parallel.
 - **improve-animations** ⬇ — survey a codebase's animation and motion code, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute.
 - **/improve-codebase-architecture** ⬇ — scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+- **interrupt-ui** ⬇ — interrupt every animation halfway, find the ones that jump, restart, ignore clicks or block the page, and fix the cause.
 - **karpathy-guidelines** — behavioral guidelines to reduce common LLM coding mistakes.
 - **/loop-me** ⬇ — grill me about specs for the workflows I want to build, within this workspace.
 - **pick-ui-library** ⬇ — pick the right library for a given frontend task from a curated, opinionated list — toasts, UI primitives, command menus, charts, virtualization, drag and drop, animated numbers, OTP inputs, state, styling.
 - **pr** ⬇ — write a PR body built for fast human review: the smallest visual that shows the change, before/after evidence, and a one-way or two-way door call.
 - **/project-brain** — scaffold a project's `AGENTS.md` router and domain model so any agent can orient cold.
 - **prototype** ⬇ — build a throwaway prototype to answer a design question.
+- **remove-animations** ⬇ — find the animations an interface doesn't need and remove them, then clean up what they leave behind.
 - **research** ⬇ — investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo.
 - **/retro** ⬇ — look back over a coding session and suggest changes to the agent's environment: checks, coding standards, steering files.
 - **/review-animations** ⬇ — review animation and motion code against a high craft bar; default to flagging, approval is earned.
 - **/software-factory** ⬇ — experimental shared language for designing an agent factory: its tasks, triggers, services, review gates, and human intervention. Includes five supporting reference documents.
 - **scrutinize** — outsider-perspective end-to-end review of a plan, PR, or code change.
 - **/setup-matt-pocock-skills** ⬇ — configure this repo for the engineering skills — set up its issue tracker, triage label vocabulary, and domain doc layout.
-- **setup-pre-commit** ⬇ — set up Husky pre-commit hooks with lint-staged, type checking and tests in a JS/TS repo.
 - **/setup-ts-deep-modules** ⬇ — wire dependency-cruiser into a TypeScript repo so each package is a deep module, reachable only through its entry points.
 - **tdd** ⬇ — test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
 - **/teach** ⬇ — teach the user a new skill or concept, within this workspace.
@@ -325,69 +329,73 @@ The catalog is generated from `vendor/record.json` with
 
 <!-- vendor-catalog:start -->
 
-#### [mattpocock/skills](https://github.com/mattpocock/skills) — 33 entries
+#### [mattpocock/skills](https://github.com/mattpocock/skills) — 32 entries
 
-Pin: [`b59cab4`](https://github.com/mattpocock/skills/commit/b59cab42bf1206e1363eafc37f71b21c3bcaa12f). Links point to the pinned source, including the original source of locally maintained forks.
-
-| Skill or plugin | Local status | Skill source |
-| --- | --- | --- |
-| [ask-matt](skills/ask-matt) | forked | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/ask-matt/SKILL.md) |
-| [chief-of-staff](skills/chief-of-staff) | patched | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/in-progress/chief-of-staff/SKILL.md) |
-| [claude-handoff](skills/claude-handoff) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/in-progress/claude-handoff/SKILL.md) |
-| [code-review](skills/code-review) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/code-review/SKILL.md) |
-| [codebase-design](skills/codebase-design) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/codebase-design/SKILL.md) |
-| [diagnosing-bugs](skills/diagnosing-bugs) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/diagnosing-bugs/SKILL.md) |
-| [domain-modeling](skills/domain-modeling) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/domain-modeling/SKILL.md) |
-| [grill-me](skills/grill-me) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/productivity/grill-me/SKILL.md) |
-| [grill-with-docs](skills/grill-with-docs) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/grill-with-docs/SKILL.md) |
-| [grilling](skills/grilling) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/productivity/grilling/SKILL.md) |
-| [handoff](skills/handoff) | forked | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/productivity/handoff/SKILL.md) |
-| [implement](skills/implement) | patched | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/implement/SKILL.md) |
-| [implement-spec](skills/implement-spec) | patched | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/implement-spec/SKILL.md) |
-| [improve-codebase-architecture](skills/improve-codebase-architecture) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/improve-codebase-architecture/SKILL.md) |
-| [loop-me](skills/loop-me) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/in-progress/loop-me/SKILL.md) |
-| [pr](skills/pr) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/pr/SKILL.md) |
-| [prototype](skills/prototype) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/prototype/SKILL.md) |
-| [research](skills/research) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/research/SKILL.md) |
-| [retro](skills/retro) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/retro/SKILL.md) |
-| [setup-matt-pocock-skills](skills/setup-matt-pocock-skills) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/setup-matt-pocock-skills/SKILL.md) |
-| [setup-pre-commit](skills/setup-pre-commit) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/misc/setup-pre-commit/SKILL.md) |
-| [setup-ts-deep-modules](skills/setup-ts-deep-modules) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/in-progress/setup-ts-deep-modules/SKILL.md) |
-| [software-factory](skills/software-factory) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/in-progress/software-factory/SKILL.md) |
-| [tdd](skills/tdd) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/tdd/SKILL.md) |
-| [teach](skills/teach) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/productivity/teach/SKILL.md) |
-| [to-questionnaire](skills/to-questionnaire) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/productivity/to-questionnaire/SKILL.md) |
-| [to-spec](skills/to-spec) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/to-spec/SKILL.md) |
-| [to-tickets](skills/to-tickets) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/to-tickets/SKILL.md) |
-| [triage](skills/triage) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/triage/SKILL.md) |
-| [wait-what](skills/wait-what) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/productivity/wait-what/SKILL.md) |
-| [wayfinder](skills/wayfinder) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/wayfinder/SKILL.md) |
-| [wizard](skills/wizard) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/engineering/wizard/SKILL.md) |
-| [writing-for-agents](skills/writing-for-agents) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/productivity/writing-for-agents/SKILL.md) |
-
-#### [emilkowalski/skills](https://github.com/emilkowalski/skills) — 8 entries
-
-Pin: [`78761e1`](https://github.com/emilkowalski/skills/commit/78761e1b57f97dce65b983d640c70a68f39e8163). Links point to the pinned source, including the original source of locally maintained forks.
+Pin: [`688f28b`](https://github.com/mattpocock/skills/commit/688f28b1fffc493a91d0d92f4a41ec1a8a853194). Links point to the pinned source, including the original source of locally maintained forks.
 
 | Skill or plugin | Local status | Skill source |
 | --- | --- | --- |
-| [animate](skills/animate) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/78761e1b57f97dce65b983d640c70a68f39e8163/skills/animate/SKILL.md) |
-| [animation-vocabulary](skills/animation-vocabulary) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/78761e1b57f97dce65b983d640c70a68f39e8163/skills/animation-vocabulary/SKILL.md) |
-| [apple-design](skills/apple-design) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/78761e1b57f97dce65b983d640c70a68f39e8163/skills/apple-design/SKILL.md) |
-| [emil-design-eng](skills/emil-design-eng) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/78761e1b57f97dce65b983d640c70a68f39e8163/skills/emil-design-eng/SKILL.md) |
-| [find-animation-opportunities](skills/find-animation-opportunities) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/78761e1b57f97dce65b983d640c70a68f39e8163/skills/find-animation-opportunities/SKILL.md) |
-| [improve-animations](skills/improve-animations) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/78761e1b57f97dce65b983d640c70a68f39e8163/skills/improve-animations/SKILL.md) |
-| [pick-ui-library](skills/pick-ui-library) | patched | [SKILL.md](https://github.com/emilkowalski/skills/blob/78761e1b57f97dce65b983d640c70a68f39e8163/skills/pick-ui-library/SKILL.md) |
-| [review-animations](skills/review-animations) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/78761e1b57f97dce65b983d640c70a68f39e8163/skills/review-animations/SKILL.md) |
+| [ask-matt](skills/ask-matt) | forked | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/ask-matt/SKILL.md) |
+| [claude-handoff](skills/claude-handoff) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/in-progress/claude-handoff/SKILL.md) |
+| [code-review](skills/code-review) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review/SKILL.md) |
+| [codebase-design](skills/codebase-design) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/codebase-design/SKILL.md) |
+| [diagnosing-bugs](skills/diagnosing-bugs) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs/SKILL.md) |
+| [domain-modeling](skills/domain-modeling) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/domain-modeling/SKILL.md) |
+| [ea](skills/ea) | patched | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/in-progress/ea/SKILL.md) |
+| [grill-me](skills/grill-me) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grill-me/SKILL.md) |
+| [grill-with-docs](skills/grill-with-docs) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/grill-with-docs/SKILL.md) |
+| [grilling](skills/grilling) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grilling/SKILL.md) |
+| [handoff](skills/handoff) | forked | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/handoff/SKILL.md) |
+| [implement](skills/implement) | patched | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/implement/SKILL.md) |
+| [implement-spec](skills/implement-spec) | patched | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/implement-spec/SKILL.md) |
+| [improve-codebase-architecture](skills/improve-codebase-architecture) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/improve-codebase-architecture/SKILL.md) |
+| [loop-me](skills/loop-me) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/in-progress/loop-me/SKILL.md) |
+| [pr](skills/pr) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/pr/SKILL.md) |
+| [prototype](skills/prototype) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/prototype/SKILL.md) |
+| [research](skills/research) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/research/SKILL.md) |
+| [retro](skills/retro) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/retro/SKILL.md) |
+| [setup-matt-pocock-skills](skills/setup-matt-pocock-skills) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/setup-matt-pocock-skills/SKILL.md) |
+| [setup-ts-deep-modules](skills/setup-ts-deep-modules) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/in-progress/setup-ts-deep-modules/SKILL.md) |
+| [software-factory](skills/software-factory) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/in-progress/software-factory/SKILL.md) |
+| [tdd](skills/tdd) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd/SKILL.md) |
+| [teach](skills/teach) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/teach/SKILL.md) |
+| [to-questionnaire](skills/to-questionnaire) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/to-questionnaire/SKILL.md) |
+| [to-spec](skills/to-spec) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/to-spec/SKILL.md) |
+| [to-tickets](skills/to-tickets) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/to-tickets/SKILL.md) |
+| [triage](skills/triage) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/triage/SKILL.md) |
+| [wait-what](skills/wait-what) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/wait-what/SKILL.md) |
+| [wayfinder](skills/wayfinder) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/wayfinder/SKILL.md) |
+| [wizard](skills/wizard) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/wizard/SKILL.md) |
+| [writing-for-agents](skills/writing-for-agents) | verbatim | [SKILL.md](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/writing-for-agents/SKILL.md) |
+
+#### [emilkowalski/skills](https://github.com/emilkowalski/skills) — 13 entries
+
+Pin: [`82d613b`](https://github.com/emilkowalski/skills/commit/82d613b20ae1ef6e8c1951232d8f8edabf784f95). Links point to the pinned source, including the original source of locally maintained forks.
+
+| Skill or plugin | Local status | Skill source |
+| --- | --- | --- |
+| [animate](skills/animate) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate/SKILL.md) |
+| [animation-performance](skills/animation-performance) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animation-performance/SKILL.md) |
+| [animation-vocabulary](skills/animation-vocabulary) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animation-vocabulary/SKILL.md) |
+| [apple-design](skills/apple-design) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/apple-design/SKILL.md) |
+| [choreograph](skills/choreograph) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/choreograph/SKILL.md) |
+| [emil-design-eng](skills/emil-design-eng) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng/SKILL.md) |
+| [find-animation-opportunities](skills/find-animation-opportunities) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/find-animation-opportunities/SKILL.md) |
+| [gestures](skills/gestures) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/gestures/SKILL.md) |
+| [improve-animations](skills/improve-animations) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/improve-animations/SKILL.md) |
+| [interrupt-ui](skills/interrupt-ui) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/interrupt-ui/SKILL.md) |
+| [pick-ui-library](skills/pick-ui-library) | patched | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/pick-ui-library/SKILL.md) |
+| [remove-animations](skills/remove-animations) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/remove-animations/SKILL.md) |
+| [review-animations](skills/review-animations) | verbatim | [SKILL.md](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/review-animations/SKILL.md) |
 
 #### [obra/superpowers](https://github.com/obra/superpowers) — 2 entries
 
-Pin: [`b36e082`](https://github.com/obra/superpowers/commit/b36e0829c6d0140e93cfef2ca599b1b07d4a7797). Links point to the pinned source, including the original source of locally maintained forks.
+Pin: [`522986d`](https://github.com/obra/superpowers/commit/522986dabe61efd8bee711a6ffe30df679cf6195). Links point to the pinned source, including the original source of locally maintained forks.
 
 | Skill or plugin | Local status | Skill source |
 | --- | --- | --- |
-| [finishing-a-development-branch](skills/finishing-a-development-branch) | forked | [SKILL.md](https://github.com/obra/superpowers/blob/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/finishing-a-development-branch/SKILL.md) |
-| [using-git-worktrees](skills/using-git-worktrees) | forked | [SKILL.md](https://github.com/obra/superpowers/blob/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/using-git-worktrees/SKILL.md) |
+| [finishing-a-development-branch](skills/finishing-a-development-branch) | forked | [SKILL.md](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md) |
+| [using-git-worktrees](skills/using-git-worktrees) | forked | [SKILL.md](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md) |
 
 #### [JohnnyVizz/claude-kit](https://github.com/JohnnyVizz/claude-kit) — 1 entries
 
@@ -439,9 +447,9 @@ These are not separately installed skills.
 
 | Upstream entry | Local home | Source |
 | --- | --- | --- |
-| git-guardrails-claude-code | [hooks/subagent-git-guard.js](hooks/subagent-git-guard.js), [hooks/hooks.json](hooks/hooks.json) | [upstream source](https://github.com/mattpocock/skills/tree/b59cab42bf1206e1363eafc37f71b21c3bcaa12f/skills/misc/git-guardrails-claude-code) |
-| verification-before-completion | [skills/karpathy-guidelines/SKILL.md](skills/karpathy-guidelines/SKILL.md) | [upstream source](https://github.com/obra/superpowers/tree/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/verification-before-completion) |
-| dispatching-parallel-agents | [skills/ask-matt/PHASE-BOUNDARIES.md](skills/ask-matt/PHASE-BOUNDARIES.md) | [upstream source](https://github.com/obra/superpowers/tree/b36e0829c6d0140e93cfef2ca599b1b07d4a7797/skills/dispatching-parallel-agents) |
+| git-guardrails-claude-code | [hooks/subagent-git-guard.js](hooks/subagent-git-guard.js), [hooks/hooks.json](hooks/hooks.json) | [upstream source](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/misc/git-guardrails-claude-code) |
+| verification-before-completion | [skills/karpathy-guidelines/SKILL.md](skills/karpathy-guidelines/SKILL.md) | [upstream source](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion) |
+| dispatching-parallel-agents | [skills/ask-matt/PHASE-BOUNDARIES.md](skills/ask-matt/PHASE-BOUNDARIES.md) | [upstream source](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents) |
 
 <!-- vendor-catalog:end -->
 
@@ -456,7 +464,7 @@ with two patches — its agents panel opens whenever any subagent starts, not
 only savvy-flow's workers, and any subagent launch starts the Subagents band
 that carries the panel's reopen button, which upstream draws only once its
 `progress` tool has been called. savvy-flow itself is not taken: its review gate and its
-per-task model and effort are patched into `chief-of-staff` instead, and
+per-task model and effort are patched into `ea` instead, and
 `implement-spec` already covers ticket orchestration.
 
 [`vendor/record.json`](vendor/record.json) is the **vendor record**: each
@@ -470,10 +478,8 @@ this way is in [`docs/adr/0003`](docs/adr/0003-vendored-skills-are-synced-from-a
 
 ### From mattpocock/skills
 
-Thirty-three skills, pinned at `b59cab4` on `software-factory-skill` (2026-10-22).
-This includes `main` at `5beb35b`, which adds the dated, commit-cited wiki to
-`chief-of-staff`, plus the experimental `software-factory` skill and all five
-supporting documents. The previous pin was `49dd158`.
+Thirty-two skills, pinned at `688f28b` on `main` (2026-12-23). The previous pin
+was `b59cab4`.
 
 **Skill references are rewritten on the way in.** Matt's skills call each
 other by short name (`call the Skill tool with "tdd"`), and a short name is not
@@ -485,7 +491,7 @@ verbatim skill differs from upstream only by that rewrite.
 
 **Patched:** `implement` gets the branch lifecycle back —
 `using-git-worktrees` before starting, `finishing-a-development-branch` after
-committing. `chief-of-staff` gets savvy-flow's discipline: a five-level ladder
+the review. `ea` gets savvy-flow's discipline: a five-level ladder
 for picking each subagent's model and effort, a review gate (read the diff,
 accept or return with defects, two returns at most), and progress reporting
 to `savvy-progress`. `implement-spec` gets the progress reporting only; its
@@ -493,12 +499,11 @@ quality comes from `tdd` per ticket and one `code-review` at the end, as
 upstream designed it.
 
 **Forked:** `ask-matt` routes this plugin's whole roster, so his new routes are
-merged into it by hand each sync. `handoff` is the live-brief system and shares
-nothing with upstream's temp-directory handoff.
+merged into it by hand each sync. `handoff` is the live-brief system; all it
+takes from upstream's temp-directory handoff is the written-at line.
 
-**Taken from outside his plugin:** `chief-of-staff`, `claude-handoff`,
-`loop-me`, `setup-ts-deep-modules` and `software-factory` (experimental upstream), and
-`setup-pre-commit` (frozen upstream).
+**Taken from outside his plugin:** `ea`, `claude-handoff`, `loop-me`,
+`setup-ts-deep-modules` and `software-factory` (experimental upstream).
 
 **Absorbed:** `git-guardrails-claude-code` became the subagent git guard in
 `hooks/subagent-git-guard.js` — rewritten in Node, because upstream's bash
@@ -506,10 +511,13 @@ script needs `jq` and, without it, silently allows everything; narrowed to
 subagents; and always on, so no repo needs setting up.
 
 **Not taken:** `writing-beats`, `writing-fragments`, `writing-shape`,
-`migrate-to-shoehorn` and `scaffold-exercises`. `resolving-merge-conflicts` and
-`batch-grill-me` were dropped here after upstream removed them.
+`migrate-to-shoehorn`, `scaffold-exercises` and `perfect-docs` (for library
+documentation sites). `resolving-merge-conflicts`, `batch-grill-me` and
+`setup-pre-commit` were dropped here after upstream removed them; the last one
+committed every changed file in the repo as its final step.
 
-**Following upstream's rename:** the domain glossary is `GLOSSARY.md`, not
+**Following upstream's renames:** `chief-of-staff` is now `ea`, so
+`/my-claude-skills:chief-of-staff` no longer resolves. The domain glossary is `GLOSSARY.md`, not
 `CONTEXT.md` — see [`docs/adr/0004`](docs/adr/0004-follow-upstream-to-glossary-md.md).
 
 ### From TabooHarmony/roblox-brain
@@ -523,12 +531,16 @@ The upstream MIT license is preserved byte-for-byte at [`plugins/my-roblox-skill
 ### From emilkowalski/skills
 
 Copied from [emilkowalski/skills](https://github.com/emilkowalski/skills)
-(vendored at upstream commit `78761e1`, 2026-08-10) rather than installed via
+(vendored at upstream commit `82d613b`, 2026-12-17) rather than installed via
 `npx skills add`, so they ride the same install-and-brief path as everything
 else here.
 
-**Not taken:** `prototype`, `ask-sonner`. `prototype` would have collided with
-the personal skill of the same name.
+**Not taken:** `prototype` would have collided with Matt's skill of the same
+name. `ask-emil` routes only Emil's set, which `ask-matt` already covers.
+`animate-expo` and `write-swift` are for React Native and Swift; `animate` and
+`animation-performance` still name `animate-expo`, which is not installed.
+`ask-sonner`, `break-ui`, `fix-layout-shift`, `learn-taste`, `mobile-native` and
+`ui-research` were left out to keep the set to motion.
 
 **Changed on the way in:** `pick-ui-library`'s front matter only. Upstream it
 sets `disable-model-invocation: true`, which made it invisible to the agent —
@@ -538,25 +550,21 @@ about to hand-roll a dropdown or install an abandoned package, it can't do that
 job if only a human can start it. The flag is dropped here, so the pointer in
 `animate` resolves.
 
-Its description changed with the flag, because the old one ended "Only runs
-when explicitly invoked; it does not trigger on its own" — an instruction that
-would have suppressed the very invocation the flag removal enables. It now
-carries real trigger conditions instead: before adding a frontend dependency,
-and before hand-rolling a toast, dropdown, dialog, command palette, or
-virtualized list.
+Its description gains trigger conditions with the flag gone: before adding a
+frontend dependency, and before hand-rolling a toast, drawer, dropdown, dialog,
+command palette, or virtualized list.
 
 Every other file is byte-identical to upstream, `animate` included.
 
 **Known upstream issues, carried as-is.** Left unpatched deliberately, so
 re-pulling from upstream stays a clean copy rather than a merge:
 
-- The `prefers-reduced-motion` snippet in `emil-design-eng`, `animate`,
+- The `prefers-reduced-motion` snippet in `emil-design-eng`,
   `review-animations/STANDARDS.md`, and `improve-animations/AUDIT.md` *adds* an
   animation instead of cancelling the transform it's meant to replace. Copying
   it verbatim ships a reduced-motion block that doesn't reduce motion.
-  `apple-design` has the correct form (`transform: none !important`).
-- `improve-animations`' Hard Rules ("never modify source code", "read-only
-  analysis only") contradict its own `execute <plan>` invocation variant.
+  `apple-design` (`transform: none !important`) and `animate`
+  (`animation-name` only) have correct forms.
 - `emil-design-eng` and `apple-design` disagree on the default spring
   (`bounce: 0.2` vs `bounce: 0`).
 - `review-animations` never defines what "the diff" is, so its scope varies run
@@ -567,7 +575,10 @@ re-pulling from upstream stays a clean copy rather than a merge:
 ### From obra/superpowers
 
 `using-git-worktrees` and `finishing-a-development-branch`, taken from
-[obra/superpowers](https://github.com/obra/superpowers) at `6.3.0`. They close
+[obra/superpowers](https://github.com/obra/superpowers) at `6.3.0`, with the
+safety fixes from `7.1.0` merged by hand in the 2026-12 sync: a new worktree is
+checked for the commits it should start from, and never-committed files are never
+deleted without an answer about those files. They close
 the one real hole in the main flow: `/implement` ended at "commit to the
 current branch" and nothing said what happened to the branch after that. Both
 are wired into `/implement` — the first opens the branch lifecycle, the second
@@ -584,8 +595,7 @@ rationalization row was checked instead: the ones restating a step already
 present were dropped, and the ones carrying a real guardrail (`--force` on a
 refused worktree removal, force-pushing over a moved remote) were kept as
 prohibitions paired with the positive target, which is the escape hatch
-`writing-for-agents` allows. Both came out shorter — 167 → 94 lines, and
-225 → 169, where the length is genuine stepwise procedure.
+`writing-for-agents` allows. Both came out shorter than upstream.
 
 **Also changed:** upstream's second-person register ("your human partner",
 9 occurrences across the two) is addressed to the user directly here, and
@@ -623,8 +633,8 @@ work, because a plugin install copies only that folder.
 
 | Upstream | Author | What we use | License copy |
 | --- | --- | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | 33 engineering and productivity skills, including `ask-matt`, `grill-with-docs`, `tdd`, `chief-of-staff` and `software-factory` | [`vendor/licenses/mattpocock-LICENSE`](vendor/licenses/mattpocock-LICENSE) |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | 8 animation and interface-craft skills | [`vendor/licenses/emilkowalski-LICENSE`](vendor/licenses/emilkowalski-LICENSE) |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | 32 engineering and productivity skills, including `ask-matt`, `grill-with-docs`, `tdd`, `ea` and `software-factory` | [`vendor/licenses/mattpocock-LICENSE`](vendor/licenses/mattpocock-LICENSE) |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | 13 animation and interface-craft skills | [`vendor/licenses/emilkowalski-LICENSE`](vendor/licenses/emilkowalski-LICENSE) |
 | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent | `using-git-worktrees` and `finishing-a-development-branch` (rewritten), and material absorbed into `karpathy-guidelines` and `ask-matt` | [`vendor/licenses/superpowers-LICENSE`](vendor/licenses/superpowers-LICENSE) |
 | [JohnnyVizz/claude-kit](https://github.com/JohnnyVizz/claude-kit) | johnnyvizz | the `savvy-progress` mod, patched | [`plugins/savvy-progress/LICENSE`](plugins/savvy-progress/LICENSE), also [`vendor/licenses/claude-kit-LICENSE`](vendor/licenses/claude-kit-LICENSE) |
 | [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) | TabooHarmony | all 29 Roblox domain skills, unchanged, and the domain structure `ask-roblox` routes by | [`plugins/my-roblox-skills/licenses/roblox-brain-LICENSE`](plugins/my-roblox-skills/licenses/roblox-brain-LICENSE) |
